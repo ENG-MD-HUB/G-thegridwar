@@ -1,5 +1,7 @@
-# حرب الشبكة · The Grid War
+# هيمنة الشبكة · Grid Dominion
 
+
+الرابط: **https://grid-dominion.pages.dev** (اللعبة على Cloudflare Pages، وسيرفر الغرف Worker منفصل).
 لعبة ويب للجوال: نقاط ومربعات على شبكة معينات متساوية القياس (isometric)، حتى ٤ لاعبين.
 
 - `index.html` — اللعبة كاملة (PixiJS + GSAP)، تعمل كتطبيق PWA.
