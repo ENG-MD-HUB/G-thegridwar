@@ -511,7 +511,7 @@ function cracks(){cpaths=[];const used=E.filter(e=>e.d&&!e.wall);for(let k=0;k<9
   const g={t:0};gsap.to(g,{t:1,duration:1.2});clearInterval(jit);
   const draw=()=>{crackG.clear();const seg=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;for(let k=1;k<=3;k++){const j=(Math.random()-.5)*5;crackG.lineTo(a.x+dx*k/4+nx*j,a.y+dy*k/4+ny*j)}crackG.lineTo(b.x,b.y)};
     for(let pass=0;pass<2;pass++){for(const p of cpaths){const n=Math.max(1,Math.floor(g.t*(p.length-1)));crackG.moveTo(V[p[0]].x,V[p[0]].y);for(let i=1;i<=n;i++)seg(V[p[i-1]],V[p[i]])}crackG.stroke(pass?{width:1.6,color:0xffb0b8,alpha:.9}:{width:5,color:0xff2a44,alpha:.25})}};
-  jit=setInterval(()=>{draw();kick(60)},cfg.eco?240:120);draw()}
+  jit=setInterval(draw,cfg.eco?110:60);draw()}
 
 /* ---------- rules ---------- */
 
@@ -710,7 +710,7 @@ app.ticker.add(tk=>{const rdt=Math.min(.05,tk.deltaMS/1000),dt=rdt*ts,real=Math.
   const sec=Math.max(0,Math.ceil(tLeft));if(sec!==lsecN){lsecN=sec;$('tNum').textContent=AR(sec);if(sec<=3&&sec>0&&run&&!pl[cur].bot)click(.03,0,1200)}const tb=(100-(tLen?tLeft/tLen*100:0)).toFixed(0);if(tb!==lsec.tb){lsec.tb=tb;$('tBar').setAttribute('stroke-dashoffset',tb)}
   if(V&&now-lm>250){lm=now;drawMini();dockState()}drawLoupe();if(NET)netPump();
   /* adaptive rendering: full speed only while something is really moving */
-  const active=P.length>0||shake>0||ts!==1||now<kickT||ptr.size>0||preview>=0||!!targeting||counting||gsap.globalTimeline.getChildren(true,true,false).some(x=>x.isActive()&&x.targets&&x.targets().some(o=>!(o instanceof Element)));
+  const active=(danger&&run)||P.length>0||shake>0||ts!==1||now<kickT||ptr.size>0||preview>=0||!!targeting||counting||gsap.globalTimeline.getChildren(true,true,false).some(x=>x.isActive()&&x.targets&&x.targets().some(o=>!(o instanceof Element)));
   const amb=!cfg.eco&&(cfg.motion||shC.children.some(c=>c.live||c.trap)||puC.children.some(c=>c.gold)||(last>=0&&run)||reveal>=0||danger);
   const fps=active?60:amb?15:0;app.ticker.maxFPS=active?0:12;if(fps&&now-lastR>=1000/fps-4){lastR=now;app.render()}});
 addEventListener('resize',()=>kick(400));
