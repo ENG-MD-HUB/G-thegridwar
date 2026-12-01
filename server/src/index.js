@@ -62,7 +62,7 @@ export class Room extends DurableObject {
       this.broadcast({ t: "pres", list: this.list() });
     } else if (d.t === "msg" && d.m && typeof d.m === "object") {
       const m = d.m;
-      if (m.a === "start" || m.a === "m" || m.a === "w" || m.a === "bot") {
+      if (["start", "m", "w", "away", "out", "skip"].includes(m.a)) {
         let log = (await this.ctx.storage.get("log")) || [];
         if (m.a === "start") log = [];
         if (log.length >= MAX_LOG) return;
