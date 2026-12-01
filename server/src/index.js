@@ -10,8 +10,8 @@ const ROOM_RE = /^[A-Za-z0-9-]{1,24}$/;
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname === "/" || url.pathname === "/health") return new Response("gridwar ok", { headers: cors() });
-    if (url.pathname !== "/ws") return new Response("not found", { status: 404 });
+    if (url.pathname === "/health") return new Response("gridwar ok", { headers: cors() });
+    if (url.pathname !== "/ws") return env.ASSETS ? env.ASSETS.fetch(req) : new Response("not found", { status: 404 });
     if (req.headers.get("Upgrade") !== "websocket") return new Response("expected websocket", { status: 426 });
     const room = url.searchParams.get("room") || "";
     const id = url.searchParams.get("id") || "";
