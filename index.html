@@ -881,6 +881,7 @@ function netPump(){if(!QUEUE.length||!run)return;const m=QUEUE[0];
   if(busy||paused||(m.t!=null&&m.t>turnId))return;        // not there yet
   if(m.p!==cur||(k!=null&&k<ACT))return drop();           // duplicate or out of turn
   QUEUE.shift();NET.applying=1;try{if(m.a==='m')move(m.p,m.e);else useWeapon(m.p,m.k,m.tg)}finally{NET.applying=0;if(m.from===myId)NET.wait=0}}
+setInterval(()=>{if(NET)netPump()},200);   // keep applying moves even when frames are paused
 function countdown(done){const d=$('cdown');d.style.display='flex';let n=3;const step=()=>{if(n===0){d.textContent=tr('انطلق!');gsap.fromTo(d,{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.3});playS('s_level',.5);setTimeout(()=>{d.style.display='none';done()},550);return}d.textContent=AR(n);gsap.fromTo(d,{scale:2,opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(2)'});softTurn(n===1);n--;setTimeout(step,800)};step()}
 function hashJoin(){const h=location.hash.slice(1);if(h.startsWith('r=')){const c=h.slice(2).toUpperCase();history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>joinRoom(c),300);return true}
   if(h.startsWith('f=')){const q=new URLSearchParams(h),code=(q.get('f')||'').toUpperCase();history.replaceState(null,'',location.pathname+location.search);if(/^GRID-[A-Z0-9]{4}$/.test(code)&&code!==cfg.code&&!cfg.friends.some(f=>f.code===code)){cfg.friends.push({code,name:q.get('n')||''});save()}setTimeout(()=>{openOnline();toast(tr('أُضيف صديق جديد'))},300);return true}return false}
