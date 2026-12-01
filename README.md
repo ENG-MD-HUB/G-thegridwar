@@ -16,3 +16,13 @@
 
 ## الاعتمادات
 الموسيقى: Eric Matyas (soundimage.org) و Under The Sun من Keys of Moon (CC BY 4.0). المؤثرات: Mixkit.
+
+## سيرفر اللعب عبر الإنترنت (Cloudflare)
+المجلد `server/` فيه سيرفر صغير (Workers + Durable Objects، يعمل على الخطة المجانية):
+كل غرفة لها كائن مستقل يحفظ اللاعبين وسجل الحركات، فمن ينقطع اتصاله يرجع ويستلم ما فاته.
+
+النشر تلقائي من GitHub Actions بعد إضافة سرّين في إعدادات الريبو:
+`CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID`. بعد النشر ضع رابط السيرفر في `GW_SERVER` داخل `index.html`
+(مثل `wss://gridwar-server.NAME.workers.dev`).
+
+تجربة محلية: `cd server && npm i && npx wrangler dev` ثم افتح اللعبة بـ `?srv=ws://127.0.0.1:8787`.
