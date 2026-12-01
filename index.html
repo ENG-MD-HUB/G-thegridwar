@@ -1147,10 +1147,12 @@ function openGType(ctx){GT=ctx;const cur=ctx==='room'?cfg.room.shape:cfg.shape,t
   $('gtList').innerHTML=list.map((b,n)=>{const k=boardById(b.id).keys,w=walled(b.id);return '<button class="gt" style="animation-delay:'+(n*60)+'ms" data-id="'+b.id+'">'+'<span class="tx"><b>'+esc(b.name)+'</b>'+(b.rl?'<span class="rl">'+b.rl.map(x=>'<i>'+tr(x)+'</i>').join('')+'</span>':'<span class="d">'+b.d+'</span>')+'<span class="st"><span>'+tr('{0} معين',AR(k.length))+'</span><span>'+tr('{0} حركة',AR(edgeCount(k,w)))+'</span><span>≈'+tr('{0} د',AR(estMin(k,w,ts)))+'</span></span></span><span class="pv">'+playedSVG(k,w,n)+'</span></button>'}).join('')+
     '';
   ['home','online','start','roomSet'].forEach(i=>$(i).classList.remove('show'));$('gtype').classList.add('show')}
+function swapOv(a,b,back){const A=$(a),B=$(b),bx=A.querySelector('.box')||A;gsap.killTweensOf(bx);
+  gsap.to(bx,{x:back?40:-40,opacity:0,duration:.18,ease:'power2.in',onComplete:()=>{A.classList.remove('show');gsap.set(bx,{x:0,opacity:1});B.classList.add('show');const nb=B.querySelector('.box')||B;gsap.fromTo(nb,{x:back?-40:40,opacity:0},{x:0,opacity:1,duration:.32,ease:'power3.out'})}})}
 $('gtList').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();saveBoards(myBoards().filter(b=>b.id!==d.dataset.del));if(cfg.shape===d.dataset.del)cfg.shape='classic';save();openGType(GT);return}
   const b=e.target.closest('button');if(!b)return;if(b.dataset.add){openBuilder();return}pressFX();gsap.fromTo(b,{scale:.96},{scale:1,duration:.3});
-  if(GT==='room'){cfg.room.shape=b.dataset.id;save();roomMenus();$('gtype').classList.remove('show');$('roomSet').classList.add('show')}
-  else{cfg.shape=b.dataset.id;cfg.mode=GT;save();menus();$('gtype').classList.remove('show');$('start').classList.add('show')}};
+  if(GT==='room'){cfg.room.shape=b.dataset.id;save();roomMenus();swapOv('gtype','roomSet')}
+  else{cfg.shape=b.dataset.id;cfg.mode=GT;save();menus();swapOv('gtype','start')}};
 $('gtBack').onclick=()=>{playS('s_ui',.5);$('gtype').classList.remove('show');if(GT==='room')$('online').classList.add('show');else $('home').classList.add('show')};
 function playedSVG(keys,walls,seed){const c=keys.map(fc);let a=1e9,b=1e9,cc=-1e9,d=-1e9;c.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);cc=Math.max(cc,x);d=Math.max(d,y)});
   const cols=['#FF6B5B','#4FD8FF','#FFC83D'];let r=(seed+3)*977;const rn=()=>(r=(r*16807)%2147483647)/2147483647;
@@ -1350,10 +1352,10 @@ $('onBack').onclick=()=>{playS('s_ui',.5);$('online').classList.remove('show');$
 const rcode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('')};
 function roomMenus(){const r=cfg.room;if(r.n!==4)r.team=false;
   $('rsName').textContent=boardById(r.shape).name+' · '+tr('عبر الإنترنت');
-  segO($('rsN'),[[2,AR(2)],[3,AR(3)],[4,AR(4)]],r,'n',roomMenus);$('rsTeamRow').style.display=r.n===4?'':'none';
-  segO($('rsTeam'),[[false,tr('كل لاعب لنفسه')],[true,tr('فرق ٢ ضد ٢')]],r,'team');segO($('rsT'),TS_OPTS(),r,'tsec',roomMenus);segO($('rsW'),[[true,tr('يوجد')],[false,tr('لا يوجد')]],r,'wpn')}
+  segO($('rsN'),[[2,AR(2)],[3,AR(3)],[4,AR(4)]],r,'n',roomMenus);$('rsTeamRow').style.display='';
+  segO($('rsTeam'),[[false,tr('كل لاعب لنفسه')],[true,tr('فرق ٢ ضد ٢')]],r,'team',()=>{if(r.team)r.n=4;roomMenus()});segO($('rsT'),TS_OPTS(),r,'tsec',roomMenus);segO($('rsW'),[[true,tr('يوجد')],[false,tr('لا يوجد')]],r,'wpn')}
 $('onCreate').onclick=()=>{pressFX();openGType('room')};
-$('rsBack').onclick=()=>{playS('s_ui',.5);openGType('room')};
+$('rsBack').onclick=()=>{playS('s_ui',.5);openGType('room');$('roomSet').classList.add('show');$('gtype').classList.remove('show');swapOv('roomSet','gtype',1)};
 $('rsGo').onclick=()=>{pressFX();$('roomSet').classList.remove('show');joinRoom(rcode(),true)};
 $('onJoin').onclick=()=>{const c=$('joinCode').value.trim().toUpperCase();if(c.length<4){toast(tr('اكتب كود الغرفة'));return}pressFX();joinRoom(c)};
 function trackMe(){if(ROOM)ROOM.ch.track(rState={...rState,name:pName()})}
