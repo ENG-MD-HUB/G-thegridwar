@@ -787,7 +787,7 @@ function importHash(){const h=location.hash.slice(1);if(!h.startsWith('b='))retu
   const all=myBoards(),k1=keys.slice().sort().join();let b=all.find(x=>x.keys.slice().sort().join()===k1);if(!b){b={id:'u:'+Date.now().toString(36),name:nm,keys};all.push(b);saveBoards(all)}cfg.shape=b.id;cfg.mode='walls';save();menus();$('home').classList.remove('show');$('start').classList.add('show');setTimeout(()=>toast(tr('وصلك ملعب: {0}',b.name)),600);return true}
 /* ---------- online (Supabase Realtime, falls back to same-device tabs) ---------- */
 /* Realtime server: Cloudflare Worker (server/ in the repo). ?srv=ws://host overrides, ?net=local = same-device tabs. */
-const GW_SERVER='';
+const GW_SERVER='wss://gridwar-server.saudiaviation.workers.dev';
 const SRV=new URLSearchParams(location.search).get('srv')||GW_SERVER;
 const LOCALNET=/[?&]net=local/.test(location.search)||!SRV;
 const myId=(()=>{try{let v=sessionStorage.getItem('gwId');if(!v||!/^[a-z0-9]{8}$/.test(v)){v=Array.from({length:8},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');sessionStorage.setItem('gwId',v)}return v}catch(e){return Array.from({length:8},()=>'abcdefghjk'[Math.floor(Math.random()*10)]).join('')}})();

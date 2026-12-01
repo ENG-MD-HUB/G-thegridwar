@@ -23,6 +23,6 @@
 
 النشر تلقائي من GitHub Actions بعد إضافة سرّين في إعدادات الريبو:
 `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID`. بعد النشر ضع رابط السيرفر في `GW_SERVER` داخل `index.html`
-(مثل `wss://gridwar-server.NAME.workers.dev`).
+(الحالي: `wss://gridwar-server.saudiaviation.workers.dev`، ويُنشر تلقائيًا من Cloudflare عند كل تعديل في `server/`).
 
 تجربة محلية: `cd server && npm i && npx wrangler dev` ثم افتح اللعبة بـ `?srv=ws://127.0.0.1:8787`.
