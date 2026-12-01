@@ -20,6 +20,7 @@
 الموسيقى: Eric Matyas (soundimage.org) و Under The Sun من Keys of Moon (CC BY 4.0). المؤثرات: Mixkit.
 
 ## سيرفر اللعب عبر الإنترنت (Cloudflare)
+الواجهة تُنشر تلقائيًا على Cloudflare Pages (مشروع `grid-dominion`، أمر البناء `sh build-pages.sh`، المخرجات `dist`).
 المجلد `server/` فيه سيرفر صغير (Workers + Durable Objects، يعمل على الخطة المجانية):
 كل غرفة لها كائن مستقل يحفظ اللاعبين وسجل الحركات، فمن ينقطع اتصاله يرجع ويستلم ما فاته.
 

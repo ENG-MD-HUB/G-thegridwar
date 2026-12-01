@@ -11,7 +11,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/health") return new Response("gridwar ok", { headers: cors() });
-    if (url.pathname !== "/ws") return env.ASSETS ? env.ASSETS.fetch(req) : new Response("not found", { status: 404 });
+    if (url.pathname !== "/ws") return Response.redirect("https://grid-dominion.pages.dev" + url.search + url.hash, 302); // the game lives on Pages
     if (req.headers.get("Upgrade") !== "websocket") return new Response("expected websocket", { status: 426 });
     const room = url.searchParams.get("room") || "";
     const id = url.searchParams.get("id") || "";

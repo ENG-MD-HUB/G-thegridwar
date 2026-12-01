@@ -10,8 +10,3 @@ class_name = "Room"
 tag = "v1"
 new_sqlite_classes = ["Room"]
 
-# The game itself is served from the repo root by the same Worker,
-# so it's playable at the workers.dev address with no claude.ai account.
-[assets]
-directory = ".."
-binding = "ASSETS"
