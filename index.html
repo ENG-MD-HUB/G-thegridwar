@@ -428,6 +428,11 @@ html.viewB .pbar .tag{display:none}
 #pMain .ptiles{margin-top:0!important;gap:12px!important;grid-auto-rows:1fr}
 .ptiles button{justify-content:center;padding:16px 10px!important}
 .ptiles button small,.ptiles button .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}
+
+.pbar svg.edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}.pbar.on svg.edge{opacity:1}
+/* keep HUD clear of the phone camera / notch */
+:root{--st:max(env(safe-area-inset-top),26px)}
+#ctr{top:calc(var(--st) - 4px)!important}.side{top:var(--st)!important}#hudTop{height:calc(150px + var(--st))!important}
 </style>
 </head>
 <body><div id="mbg"><div class="fl"><i></i></div></div>
@@ -1029,7 +1034,7 @@ function hud(){const R0=[],L0=[];pl.forEach((p,i)=>{const on=i===cur&&run,tg=tar
   const bn=(p.cu?'<span>'+CUBE+'<bdi dir="ltr">×'+AR(p.cu)+'</bdi></span>':'')+(p.fl?'<span>'+FLOWER+'<bdi dir="ltr">×'+AR(p.fl)+'</bdi></span>':'');
   const tag=on?'<span class="tag">'+(p.bot?tr('يلعب'):tr('دورك'))+'</span>':p.frz?'<span class="tag">'+tr('متجمد')+'</span>':'';const sc=counting?disp[i]:p.sc;
   side.push('<div class="pbar card'+(on?' on':'')+(tg?' tg':'')+(pos?' lo':' hi')+'" data-i="'+i+'" style="--c:'+p.c+'"><span class="nm">'+(WINS[wkey(i)]?'<span class="wins">🏆'+AR(WINS[wkey(i)])+'</span>':'')+(cfg.cb?'<svg width="11" height="11" viewBox="0 0 24 24" style="flex:none"><path d="'+SYM[symOf(i)]+'" fill="#fff"/></svg>':'')+'<bdi>'+esc(p.nm)+'</bdi>'+tag+'</span><span class="sc">'+AR(sc)+'</span><span class="msl">'+ms+'</span></div>')});
-  $('colR').classList.toggle('one',R0.length<2);$('colL').classList.toggle('one',L0.length<2);
+  $('colR').classList.toggle('one',R0.length<2);$('colL').classList.toggle('one',L0.length<2);requestAnimationFrame(barEdges);
   $('colR').innerHTML=R0.join('');$('colL').innerHTML=L0.join('');
   const c=pl[cur]?pl[cur].c:'#9FD2FF',col=danger?'#ff3b50':c;document.documentElement.style.setProperty('--tc',col);$('tBar').setAttribute('stroke',col);$('tTrack').setAttribute('stroke',col);
   if(TEAM()){const ts=[0,1].map(k=>pl.filter((p,i)=>T(i)===k).reduce((s,p,j)=>s+(counting?disp[pl.indexOf(p)]:p.sc),0));$('remain').innerHTML='<b style="color:'+TC[0][0]+'">'+AR(ts[0])+'</b> · '+tr('{0} معين',AR(remaining()))+' · <b style="color:'+TC[1][0]+'">'+AR(ts[1])+'</b>'}else $('remain').textContent=tr('{0} معين باقٍ',AR(remaining()));$('info').textContent=chain>1?tr('سلسلة ×{0}',AR(chain)):danger?tr('المنطقة الخطرة'):trapLeft>0?tr('فخ فعّال'):tr('الجولة {0}',AR(round+1));
@@ -1038,6 +1043,11 @@ function hud(){const R0=[],L0=[];pl.forEach((p,i)=>{const on=i===cur&&run,tg=tar
   $('fxRow').innerHTML=fx.map(([k,cc,l])=>'<div>'+slotSVG(k,cc,42)+'<span style="color:'+cc+'">'+l+'</span></div>').join('');
   $('hudTop').classList.toggle('dz',danger);$('tools').style.top=(Math.max($('colL').getBoundingClientRect().bottom,$('colR').getBoundingClientRect().bottom,40)+8)+'px';
   $('chance').style.top=(hudH()+6)+'px';dock()}
+function barEdges(){document.querySelectorAll('.pbar').forEach(el=>{const w=el.offsetWidth,h=el.offsetHeight;if(!w)return;const L=!!el.closest('#colL'),one=!!el.closest('.one');
+  let p=one?[[0,0],[w,0],[w,h],[0,h],[34,h-19.6],[34,19.6]]:el.classList.contains('hi')?[[0,0],[w,0],[w,h],[34,h],[34,19.6]]:[[34,0],[w,0],[w,h],[0,h],[34,20.4]];
+  if(L)p=p.map(([x,y])=>[w-x,y]);let sv=el.querySelector('svg.edge');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','edge');el.appendChild(sv)}
+  sv.setAttribute('viewBox','0 0 '+w+' '+h);sv.innerHTML='<polygon points="'+p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'})}
+addEventListener('resize',()=>requestAnimationFrame(barEdges));
 const TSET=()=>cfg.mode==='cpu'?'solo':(cfg.tset==='solo'?'local4':cfg.tset);
 const LOCAL=()=>(cfg.mode==='local'||(TEAM()&&TSET()!=='solo'))&&!DEMO&&!NET;const dockIdx=()=>NET?NET.me:LOCAL()?(pl[cur]&&!pl[cur].bot?cur:-1):0;
 function dock(){const di=dockIdx(),me=pl[di];if(!me||DEMO){$('dock').innerHTML='';return}const my=cur===di&&run&&!busy&&!me.used;let h='';
