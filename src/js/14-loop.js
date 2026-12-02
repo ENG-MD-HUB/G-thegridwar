@@ -17,12 +17,13 @@ app.ticker.add(tk=>{const rdt=Math.min(.05,tk.deltaMS/1000),dt=rdt*ts,real=Math.
     put(fr.filter(i=>E[i].f.some(k=>sides(F[k])===3)),0xFFC83D);put(fr.filter(i=>!E[i].f.some(k=>sides(F[k])===3)&&E[i].f.some(k=>sides(F[k])===2)),0xff4a5e);put(fr.filter(i=>E[i].f.every(k=>sides(F[k])<=1)),0x3DFFB5)}
   for(const c of puC.children)if(c.gold)c.alpha=.75+.25*Math.sin(now/160);
   if(last>=0&&run&&E[last].f.some(k=>F[k].o<0)){const e=E[last],pu=.5+.5*Math.sin(now/180);prevG.moveTo(V[e.a].x,V[e.a].y).lineTo(V[e.b].x,V[e.b].y).stroke({width:6,color:0xffffff,alpha:.15+.2*pu,cap:'round'})}
-  if(run&&!busy&&tLen>0&&NET&&(!NET.ctl(cur)||!netUp||NET.wait)){tLeft=Math.max(0,tLeft-real)}
+  if(netHold()){}
+  else if(run&&!busy&&tLen>0&&NET&&(!NET.ctl(cur)||!netUp||NET.wait)){tLeft=Math.max(0,tLeft-real)}
   else if(run&&!busy&&tLen>0){tLeft-=real;if(tLeft<=0){tLeft=0;toast(tr('انتهى الوقت · حركة تلقائية'));press=null;preview=-1;busy++;const id=turnId;setTimeout(()=>{busy--;if(id===turnId&&run&&!pl[cur].bot)autoWorst();else if(id===turnId&&run)autoWorst()},400)}}
   const sec=Math.max(0,Math.ceil(tLeft));if(sec!==lsecN){lsecN=sec;$('tNum').textContent=AR(sec);if(sec<=3&&sec>0&&run&&!pl[cur].bot)click(.03,0,1200)}const tb=(100-(tLen?tLeft/tLen*100:0)).toFixed(0);if(tb!==lsec.tb){lsec.tb=tb;$('tBar').setAttribute('stroke-dashoffset',tb)}
   if(V&&now-lm>250){lm=now;drawMini();dockState()}drawLoupe();if(NET)netPump();
-  if(NET&&run&&!ended){let w='';pl.forEach((p,i)=>{if(p.away&&!p.out){p.budget=Math.max(0,(p.budget??AWAY_BUDGET)-real);w=tr('بانتظار اتصال {0}… {1}',p.nm,AR(Math.ceil(p.budget)));if(p.budget<=0&&NET.host&&!p.outSent){p.outSent=1;netAct({a:'out',p:i})}}});
-    const wb=$('waitBar');if(wb.textContent!==w){wb.textContent=w;wb.style.display=w?'block':'none'}}else if($('waitBar').style.display!=='none')$('waitBar').style.display='none';
+  if(NET&&run&&!ended){let w='';pl.forEach((p,i)=>{if(p.away&&!p.out){p.budget=Math.max(0,(p.budget??AWAY_BUDGET)-real);w='<b>'+esc(p.nm)+'</b><span>'+tr('انقطع الاتصال · اللعب متوقف حتى يعود')+'</span><i>'+AR(Math.ceil(p.budget))+'</i><small>'+tr('إذا لم يعد يخسر المباراة')+'</small>';if(p.budget<=0&&NET.host&&!p.outSent){p.outSent=1;netAct({a:'out',p:i})}}});
+    const wb=$('waitBar');if(wb.innerHTML!==w){wb.innerHTML=w;wb.style.display=w?'flex':'none'}}else if($('waitBar').style.display!=='none')$('waitBar').style.display='none';
   /* adaptive rendering: full speed only while something is really moving */
   const active=(danger&&run)||P.length>0||shake>0||ts!==1||now<kickT||ptr.size>0||preview>=0||!!targeting||counting||gsap.globalTimeline.getChildren(true,true,false).some(x=>x.isActive()&&x.targets&&x.targets().some(o=>!(o instanceof Element)));
   const amb=!cfg.eco&&(cfg.motion||shC.children.some(c=>c.live||c.trap)||puC.children.some(c=>c.gold)||(last>=0&&run)||reveal>=0||danger);

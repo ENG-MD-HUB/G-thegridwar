@@ -11,7 +11,7 @@ with sync_playwright() as p:
     for pg,n in zip(P,['Saud','Fahd']):pg.click('#mOnline');pg.wait_for_timeout(300);pg.fill('#onName',n)
     A.click('#onCreate');A.wait_for_timeout(500);A.click('.gt[data-id="u:tiny"]');A.wait_for_timeout(600);A.click('#rsGo');A.wait_for_timeout(1500)
     code=A.inner_text('#lbCode').strip()
-    B.click('#onJoinT');B.fill('#joinCode',code);B.click('#onJoin');B.wait_for_timeout(1500)
+    B.fill('#joinCode',code);B.click('#onJoin');B.wait_for_timeout(1500)
     st=lambda pg:pg.evaluate("__gw.E.map(e=>e.d?1:0).join('')+'|'+__gw.pl.map(p=>p.sc).join(',')")
     for rnd in range(3):
         for pg in P:pg.click('#lbReady')

@@ -7,3 +7,4 @@ echo "== menu flow";            python3 tools/t30.py | grep FAILS
 echo "== 4 players, teams";     python3 tools/t31.py | tail -4
 echo "== 1v1, three matches";   python3 tools/t32.py | tail -7
 echo "== room waits until full";python3 tools/t33.py | tail -1
+echo "== disconnect: wait, resume, forfeit"; python3 tools/t34.py | grep -v "before\\|after drop"

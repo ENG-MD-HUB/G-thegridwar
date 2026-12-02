@@ -13,7 +13,7 @@ function newGame(opt){opt=opt||{};applyTeamCols();showWin.sung=0;$('winOv').clas
   pl.forEach(p=>Object.assign(p,{ci:hx(p.c),sc:0,cu:0,fl:0,sl:[],mult:0,extra:0,frz:false,used:false}));
   counting=false;cur=0;round=0;chain=0;last=-1;pus=[];shields=[];targeting=null;danger=false;dzDone=false;trapLeft=0;trapOwner=-1;trapUsed=0;giftUsed=0;reveal=-1;ended=false;busy=0;ts=1;clearInterval(jit);crackG.clear();$('hud').classList.remove('dz');
   P.splice(0).forEach(p=>p.s.destroy());fxC.removeChildren().forEach(c=>c.destroy());puC.removeChildren().forEach(c=>c.destroy({children:true}));run=true;hud();fit();drawBoard();nextTrack(1);startTurn(0,false)}
-function startTurn(i,cont){cur=i;const p=pl[i];targeting=null;p.used=cont?p.used:false;if(NET&&NET.host&&p.away&&!cont)setTimeout(()=>{if(run&&cur===i&&pl[i].away&&NET&&NET.host)netAct({a:'skip',p:i,t:turnId})},900);
+function startTurn(i,cont){cur=i;const p=pl[i];targeting=null;p.used=cont?p.used:false;
   if(!cont&&p.frz){p.frz=false;toast(tr('{0} متجمد ويفوته الدور',p.nm));tLen=0;tLeft=0;hud();busy++;setTimeout(()=>{busy--;endTurn()},1100);return}
   tLen=turnBase(i)+(p.extra>0?4:0);tLeft=tLen;const id=++turnId;hud();
   if(LOCAL()&&!cont&&!p.bot)banner(tr('دور {0}',p.nm),p.c);if(NET&&!cont&&i===NET.me)banner(tr('دورك'),p.c);

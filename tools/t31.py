@@ -20,10 +20,10 @@ with sync_playwright() as p:
     A=P[0];A.click('#onCreate');A.wait_for_timeout(500);A.click('.gt[data-id="u:tiny"]');A.wait_for_timeout(600)
     A.locator('#rsTeam button').nth(1).click();A.wait_for_timeout(200);A.click('#rsGo');A.wait_for_timeout(1500)
     code=A.inner_text('#lbCode').strip();print('room',code)
-    P[1].click('#onJoinT');P[1].fill('#joinCode',code);P[1].click('#onJoin');P[1].wait_for_timeout(1500)
+    P[1].fill('#joinCode',code);P[1].click('#onJoin');P[1].wait_for_timeout(1500)
     A.click('#lbReady');P[1].click('#lbReady');A.wait_for_timeout(800)
     print('2 joined, team: start-now visible?',A.is_visible('#lbStart'),'| note:',A.inner_text('#lbNote'))
-    for pg in P[2:]:pg.click('#onJoinT');pg.fill('#joinCode',code);pg.click('#onJoin');pg.wait_for_timeout(1200)
+    for pg in P[2:]:pg.fill('#joinCode',code);pg.click('#onJoin');pg.wait_for_timeout(1200)
     # leader of team B (seat1) picks violet(4); seat2 tries to pick -> refused
     P[1].click('#lbCols [data-i="4"]') if False else P[1].evaluate("document.querySelector('#lbCols [data-i=\"4\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
     P[1].wait_for_timeout(800)

@@ -38,16 +38,20 @@ $('invNo').onclick=()=>{$('invite').style.display='none'};$('invYes').onclick=()
 $('frAdd').onclick=()=>{const c=$('frCode').value.trim().toUpperCase().replace(/^GRID-?/,'');if(!/^[A-Z0-9]{4}$/.test(c)){toast(tr('الكود غير صحيح'));return}const code='GRID-'+c;if(code===cfg.code){toast(tr('هذا كودك أنت'));return}if(!cfg.friends.some(f=>f.code===code))cfg.friends.push({code,name:''});save();$('frCode').value='';pressFX();renderFriends()};
 $('onName').oninput=()=>{cfg.name=$('onName').value.trim().slice(0,14);save();if(LOBBY)LOBBY.track({id:myId,code:cfg.code,name:pName()});if(ROOM)trackMe()};
 $('shareCode').onclick=()=>shareLink(location.href.split(/[?#]/)[0]+(LOCALNET&&/net=local/.test(location.search)?'?net=local':'')+'#f='+cfg.code+'&n='+encodeURIComponent(pName()),tr('أضفني في هيمنة الشبكة'));
-function openOnline(){['home','start','results'].forEach(i=>$(i).classList.remove('show'));$('online').classList.add('show');$('onName').value=cfg.name;$('onAv').textContent=(cfg.name||'?').trim().slice(0,1)||'?';renderRooms();['joinBox','frBox'].forEach(i=>$(i).classList.remove('open'));$('myCode').textContent=cfg.code;$('onNote').textContent=LOCALNET?tr('الخادم لم يُفعّل بعد: الغرف تعمل الآن بين نوافذ نفس الجهاز فقط.'):'';renderFriends();openLobbyChan()}
+function openOnline(){['home','start','results'].forEach(i=>$(i).classList.remove('show'));$('online').classList.add('show');$('onName').value=cfg.name;$('onAv').textContent=(cfg.name||'?').trim().slice(0,1)||'?';renderRooms();$('frBox').classList.remove('open');nameView(!cfg.name);$('myCode').textContent=cfg.code;$('onNote').textContent=LOCALNET?tr('الخادم لم يُفعّل بعد: الغرف تعمل الآن بين نوافذ نفس الجهاز فقط.'):'';renderFriends();openLobbyChan()}
 $('mOnline').onclick=()=>{playS('s_ui',.5);openOnline()};
 const RMTTL=6*3600e3,myRooms=()=>{try{return JSON.parse(localStorage.getItem('gw_rooms')||'[]').filter(r=>Date.now()-r.t<RMTTL)}catch(e){return[]}},saveRooms=a=>{try{localStorage.setItem('gw_rooms',JSON.stringify(a.slice(0,6)))}catch(e){}};
 function rememberRoom(code,host){const a=myRooms().filter(r=>r.code!==code);a.unshift({code,host:!!host,t:Date.now(),room:host?{...cfg.room}:null,bn:host?boardById(cfg.room.shape).name:''});saveRooms(a)}
 function forgetRoom(code){saveRooms(myRooms().filter(r=>r.code!==code))}
-function renderRooms(){const a=myRooms();$('myRooms').innerHTML=a.length?a.map(r=>{const m=Math.max(1,Math.round((Date.now()-r.t)/6e4));return '<div class="rm" data-c="'+r.code+'"><span class="cd">'+r.code+'</span><span class="mt">'+(r.host?tr('المضيف')+' · ':'')+(r.bn?esc(r.bn)+' · ':'')+(m<60?tr('قبل {0} د',AR(m)):tr('قبل {0} س',AR(Math.round(m/60))))+'</span><button class="go" data-a="go">'+tr('دخول')+'</button><button class="xx" data-a="x" aria-label="'+tr('إزالة')+'">×</button></div>'}).join(''):'<div class="rmE">'+tr('لا توجد غرف حالية · انضم لغرفة أو أنشئ واحدة')+'</div>'}
+function renderRooms(){const a=myRooms();$('myRooms').previousElementSibling.style.display=a.length?'':'none';$('myRooms').innerHTML=a.length?a.map(r=>{const m=Math.max(1,Math.round((Date.now()-r.t)/6e4));return '<div class="rm" data-c="'+r.code+'"><span class="cd">'+r.code+'</span><span class="mt">'+(r.host?tr('المضيف')+' · ':'')+(r.bn?esc(r.bn)+' · ':'')+(m<60?tr('قبل {0} د',AR(m)):tr('قبل {0} س',AR(Math.round(m/60))))+'</span><button class="go" data-a="go">'+tr('دخول')+'</button><button class="xx" data-a="x" aria-label="'+tr('إزالة')+'">×</button></div>'}).join(''):''}
 $('myRooms').onclick=e=>{const b=e.target.closest('[data-a]'),row=e.target.closest('.rm');if(!b||!row)return;const r=myRooms().find(x=>x.code===row.dataset.c);if(!r)return;
   if(b.dataset.a==='x'){forgetRoom(r.code);playS('s_ui',.4);renderRooms();return}pressFX();if(r.host&&r.room)cfg.room={...cfg.room,...r.room};joinRoom(r.code,r.host)};
 const xToggle=(id,inp)=>{const o=$(id).classList.toggle('open');playS('s_ui',.45);if(o)setTimeout(()=>$(inp).focus(),250)};
-$('onJoinT').onclick=()=>xToggle('joinBox','joinCode');$('frT').onclick=()=>xToggle('frBox','frCode');
+$('frT').onclick=()=>xToggle('frBox','frCode');
+const nameView=edit=>{$('onName').hidden=!edit;$('onNameTxt').hidden=edit;$('onEdit').hidden=edit;$('onNameTxt').textContent=cfg.name||tr('اكتب اسمك');if(edit){$('onName').value=cfg.name;setTimeout(()=>$('onName').focus(),30)}};
+$('onEdit').onclick=()=>{playS('s_ui',.4);nameView(true)};$('onNameTxt').onclick=()=>nameView(true);
+$('onName').addEventListener('blur',()=>nameView(false));$('onName').addEventListener('keydown',e=>{if(e.key==='Enter')$('onName').blur()});
+$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.code);toast(tr('نُسخ الكود'))}catch(e){prompt(tr('كودك'),cfg.code)}pressFX()};
 $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('onJoin').click()});
 $('onName').addEventListener('input',()=>{$('onAv').textContent=($('onName').value||'?').trim().slice(0,1)||'?'});
 $('onBack').onclick=()=>{playS('s_ui',.5);$('online').classList.remove('show');$('home').classList.add('show')};
@@ -111,10 +115,10 @@ function hostStart(){const rc=roomCfg(),n=rc.n||2,keys=rc.keys||boardById(rc.sha
 function onRoomMsg(m){if(m.a==='start'){if(run)return;if(rState.ready||rState.dl){rState.ready=false;rState.dl=0;try{ROOM.ch.track(rState)}catch(e){}}$('lobby').classList.remove('show');clearInterval(joinRoom.iv);$('lbTimer').style.display='none';countdown(()=>{const me=m.players.findIndex(x=>x.id===myId);NET={me,host:isHostMe(),ids:m.players.map(x=>x.id),tsec:m.tsec||10,team:!!m.team,tcol:m.tcol,wpn:m.wpn!==false,send:x=>ROOM&&ROOM.ch.send(x),ctl:i=>i===NET.me};QUEUE=[];
     ['home','start','results','settings','online'].forEach(i=>$(i).classList.remove('show'));$('endBar').style.display='none';newGame({seed:m.seed,keys:m.keys,players:m.players,walls:!!m.walls});riseIn()});return}
   if(['m','w','away','out','skip'].includes(m.a))QUEUE.push(m)}
-const AWAY_BUDGET=20;
+const AWAY_BUDGET=30;   // seconds a player may be away in total before losing
 function netAct(m){NET.send(m);if(LOCALNET)QUEUE.push(m)}      // logged actions come back from the server in order
 function applyNet(m){const p=pl[m.p];if(!p)return;
-  if(m.a==='away'){if(m.on&&!p.away){p.away=1;if(p.budget==null)p.budget=AWAY_BUDGET;toast(tr('انقطع اتصال {0}… بانتظاره',p.nm));if(cur===m.p&&NET.host&&!busy){const t=turnId;setTimeout(()=>{if(run&&cur===m.p&&pl[m.p].away&&NET&&NET.host&&turnId===t)netAct({a:'skip',p:m.p,t})},900)}}
+  if(m.a==='away'){if(m.on&&!p.away){p.away=1;if(p.budget==null)p.budget=AWAY_BUDGET;playS('s_warning',.4);}
     else if(!m.on&&p.away){p.away=0;toast(tr('{0} رجع للعب',p.nm));playS('s_ui',.5)}hud();return}
   if(m.a==='out'&&!p.out){p.out=1;p.away=0;toast(tr('{0} خسر بسبب الانقطاع',p.nm));const alive=[...new Set(pl.map((q,k)=>k).filter(k=>!pl[k].out).map(T))];
     if(alive.length<=1){FORCE=pl.findIndex(q=>!q.out);busy=0;finish();return}if(cur===m.p&&!busy)endTurn();hud();return}}

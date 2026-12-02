@@ -12,7 +12,7 @@ with sync_playwright() as p:
     print('rsN sel',A.inner_text('#rsN .sel'),'team sel',A.inner_text('#rsTeam .sel'))
     A.click('#rsGo');A.wait_for_timeout(1500);code=A.inner_text('#lbCode').strip()
     print('room cfg host',A.evaluate("JSON.stringify(__gw.rList[0]&&__gw.rList[0].room)"))
-    B.click('#onJoinT');B.fill('#joinCode',code);B.click('#onJoin');B.wait_for_timeout(1500)
+    B.fill('#joinCode',code);B.click('#onJoin');B.wait_for_timeout(1500)
     print('B sees room',B.evaluate("JSON.stringify(__gw.rList[0]&&__gw.rList[0].room)"))
     A.click('#lbReady');B.click('#lbReady');A.wait_for_timeout(14000)
     print('started with 2 of 4?',[pg.evaluate("!!__gw.run") for pg in P],'note',A.inner_text('#lbNote'))

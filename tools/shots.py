@@ -19,7 +19,7 @@ def run(lang,b,w=390,h=844,suffix=''):
     show(pg,"['start','gtype'].forEach(i=>document.getElementById(i).classList.remove('show'));document.getElementById('home').classList.add('show')")
     pg.click('#mLocal');pg.wait_for_timeout(300);pg.click('.gt[data-id=fort]');shot(pg,f'{L}-05-setup-local')
     show(pg,"['start','gtype'].forEach(i=>document.getElementById(i).classList.remove('show'));document.getElementById('home').classList.add('show')")
-    pg.click('#mOnline');shot(pg,f'{L}-06-online');pg.click('#onJoinT');shot(pg,f'{L}-07-online-join')
+    pg.click('#mOnline');shot(pg,f'{L}-06-online');shot(pg,f'{L}-07-online-join')
     pg.click('#onCreate');pg.wait_for_timeout(300);pg.click('.gt[data-id=classic]');shot(pg,f'{L}-08-roomset')
     show(pg,"['roomSet','gtype','online'].forEach(i=>document.getElementById(i).classList.remove('show'));document.getElementById('home').classList.add('show')")
     pg.click('#mBuild');shot(pg,f'{L}-09-studio')

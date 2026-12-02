@@ -1,6 +1,7 @@
 /* ---------- input ---------- */
 const ptr=new Map();let multi=false,pd=0,pc=null,press=null,preview=-1,mpan=false;
-const canPlay=()=>run&&!busy&&pl[cur]&&!pl[cur].bot&&(!NET||(NET.me===cur&&!NET.wait&&netUp));
+const netHold=()=>!!(NET&&run&&!ended&&pl.some(p=>p.away&&!p.out));   // someone dropped: everybody waits
+const canPlay=()=>run&&!busy&&pl[cur]&&!pl[cur].bot&&!netHold()&&(!NET||(NET.me===cur&&!NET.wait&&netUp));
 function nearest(x,y,wide){const [wx,wy]=toW(x,y),ok=new Set(drawable(cur));let best=-1,bd=R*(wide?.55:.42);
   ok.forEach(i=>{const e=E[i],A=V[e.a],B=V[e.b],vx=B.x-A.x,vy=B.y-A.y,t=Math.max(0,Math.min(1,((wx-A.x)*vx+(wy-A.y)*vy)/(vx*vx+vy*vy))),d=Math.hypot(wx-A.x-vx*t,wy-A.y-vy*t);if(d<bd){bd=d;best=i}});return best}
 function faceAt(x,y){const [wx,wy]=toW(x,y);for(const [i,f] of F.entries()){const v=f.v.map(k=>V[k]);let inside=false;for(let a=0,b=3;a<4;b=a++)if((v[a].y>wy)!==(v[b].y>wy)&&wx<(v[b].x-v[a].x)*(wy-v[a].y)/(v[b].y-v[a].y)+v[a].x)inside=!inside;if(inside)return i}return -1}
