@@ -29,3 +29,22 @@
 (الحالي: `wss://gridwar-server.saudiaviation.workers.dev`، ويُنشر تلقائيًا من Cloudflare عند كل تعديل في `server/`).
 
 تجربة محلية: `cd server && npm i && npx wrangler dev` ثم افتح اللعبة بـ `?srv=ws://127.0.0.1:8787`.
+
+
+## Code layout (edit `src/`, never `index.html` directly)
+
+```
+src/index.html      page template (/*@CSS*/ and /*@JS*/ are filled at build time)
+src/css/NN-*.css    styles, loaded in name order. 00-base.css starts with the design tokens
+                    (--s1..--s6 spacing, --r-sm..--r-xl radius, --h-btn/--h-chip/--h-sm/--h-ib sizes, --t-* text)
+src/js/NN-*.js      game code in order: core, shapes, camera, background, drawing, fx, weapons,
+                    danger, rules, bots, end, hud, input, loop, menus, builder, studio, online
+tools/build.py      builds index.html (single file served by Pages)
+tools/csslint.py    removes overridden declarations and unused selectors without changing the look
+tools/shots.py      screenshots of every screen (Arabic, English, desktop) for review
+tools/shotdiff.py   compares two screenshot folders
+tools/test-all.sh   menu flow + online tests (4 players/teams, rematches, room waits until full)
+```
+
+To add a feature: add a numbered file (e.g. `src/js/19-capture-flag.js`), run `python3 tools/build.py`,
+then `tools/test-all.sh`.

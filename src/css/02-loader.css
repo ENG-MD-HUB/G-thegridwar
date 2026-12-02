@@ -1,0 +1,13 @@
+/* loader: black + small cube that flies into the menu */
+#tap{background:transparent !important}
+#tap .blk{position:absolute;inset:0;background:#000}
+#tap .tapIn{position:relative}
+#tap .ldFoot{z-index:1}
+#tap .ldr{width:60px;height:60px}
+#tap .ldr .cubeWrap{--s:33px;width:60px;height:60px}
+#tap .ldr .cubeWrap::before{opacity:.5}
+#tap .tapIn{gap:16px}
+#tap .tapTxt{font-size:12px;letter-spacing:2px;color:#6F7FA6;animation:blink 1.6s ease-in-out infinite}
+.ldLine{width:120px;height:2px;border-radius:2px;background:rgba(168,228,255,.12);overflow:hidden}
+.ldLine i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7FB8FF,#C9A8FF);box-shadow:0 0 8px #A8E4FF;transition:width .35s ease}
+#tap .tip{font-size:11.5px;color:#56658A;min-height:34px;max-width:270px}

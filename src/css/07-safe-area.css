@@ -1,0 +1,5 @@
+/* keep HUD clear of the phone camera / notch */
+:root{--st:max(env(safe-area-inset-top),26px)}
+#ctr{top:calc(var(--st) - 4px) !important}
+.side{top:var(--st) !important}
+#hudTop{height:calc(150px + var(--st)) !important}

@@ -1,0 +1,8 @@
+/* confirm */
+#cfm{z-index:45}
+.cfmBox{align-items:center;text-align:center;width:min(100%,340px)}
+.cfmBox h3{margin:0;font-size:18px}
+.cfmBox p{margin:0}
+.cfmIc{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 26px Tajawal;color:#FF8A9A;border:1.5px solid rgba(255,120,140,.45);background:rgba(255,80,110,.08)}
+.cfmBox .bRow{width:100%}
+.btn.danger{background:linear-gradient(180deg,rgba(255,110,135,.32),rgba(200,40,80,.28)) !important;border:1px solid rgba(255,140,160,.6) !important;color:#FFE6EA !important}

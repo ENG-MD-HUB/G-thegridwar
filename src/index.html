@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>هيمنة الشبكة</title>
+<meta name="theme-color" content="#070D1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>/*@CSS*/</style>
+</head>
+<body><div id="mbg"><div class="fl"><i></i></div></div>
+<div id="vig"></div>
+<div id="hudTop"></div>
+<div id="hud">
+  <div class="side" id="colR"></div>
+  <div class="side" id="colL"></div>
+  <div id="ctr">
+    <svg width="90" height="96" viewBox="0 0 104 110" aria-hidden="true" style="filter:drop-shadow(0 0 10px color-mix(in srgb,var(--tc) 55%,transparent))">
+      <path d="M52 5 L95 29 L95 79 L52 104 L9 79 L9 29 Z" fill="#0B1428" stroke="none"/>
+      <path id="tTrack" d="M52 5 L95 29 L95 79 L52 104 L9 79 L9 29 Z" fill="none" stroke-width="6" stroke-linejoin="round" opacity=".25"/>
+      <path id="tBar" d="M52 5 L95 29 L95 79 L52 104 L9 79 L9 29 Z" pathLength="100" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="100"/>
+      <text id="tNum" x="52" y="56" text-anchor="middle" dominant-baseline="middle" font-size="40" font-weight="800" fill="#fff" font-family="Tajawal">١٠</text>
+    </svg>
+    <span class="info" id="remain">—</span>
+    <div id="ctrRow"><div id="fxRow"></div></div>
+  </div>
+  <div id="tools"><span class="info" id="info" style="align-self:center"></span></div>
+</div>
+<div id="chance">فرصة!</div>
+<div id="toast"></div>
+<canvas id="mini" aria-label="الخريطة الصغيرة"></canvas><button id="pauseBtn" aria-label="إيقاف مؤقت"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+<canvas id="loupe" aria-hidden="true"></canvas>
+<div id="dock"></div>
+<div id="ban"></div>
+<div id="fx"></div>
+<div id="endBar"><button class="btn" id="showRes">النتيجة</button><button class="btn alt" id="again2">جولة ثانية</button></div>
+
+<div id="tap"><i class="blk"></i><div class="tapIn">
+  <div class="ldr"><div class="cubeWrap"><div class="cube"><b style="transform:rotateY(0deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(180deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateX(90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))"></b></div></div></div>
+  <div class="tapTxt" id="ldTxt">جاري التحميل…</div>
+  <div class="ldLine"><i id="ldBar"></i></div>
+  <div class="tip" id="ldTip"></div>
+</div><div class="ldFoot"><span>تطوير</span><img src="icons/mdsystems.png" alt="MD Systems" width="96" height="12"></div></div>
+<div class="ov show menuFx" id="home">
+  <div class="hwrap">
+  <div class="hero"><div class="cubeWrap"><div class="cube"><b style="transform:rotateY(0deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(180deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateX(90deg) translateZ(calc(var(--s) / 2))"></b><b style="transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))"></b></div></div><div class="logo" id="hLogo">GRID DOMINION</div></div>
+  <div class="modes"><button class="mb pri" id="mCpu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="2"/><path d="M9 11v2M15 11v2M12 3v4M9 18v2M15 18v2"/></svg><span><b>العب الآن</b><small>ضد الحاسوب · فردي أو فرق</small></span></button><button class="mb" id="mLocal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="9" r="1.6"/><circle cx="12" cy="15" r="1.6"/></svg><span><b>لعب محلي</b><small>على جهاز واحد</small></span></button><button class="mb" id="mOnline"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>عبر الإنترنت</b><small>غرف وأصدقاء</small></span></button><button class="mb" id="mBuild"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span><b>مصمم الخرائط</b><small>صمّم خريطتك واحفظها</small></span></button></div>
+  <div class="hlinks"><button id="homeSet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></button><button id="helpBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span>القوانين</span></button><button id="langBtn">English</button></div>
+  </div>
+  <button class="foot" id="aboutBtn"><span class="fl">تطوير</span><img src="icons/mdsystems.png" alt="MD Systems" width="104" height="13"></button>
+</div>
+<div class="ov" id="helpOv"><div class="box" style="gap:16px">
+  <div class="row"><h2>طريقة اللعب</h2><button class="ib back" id="helpClose" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="hs"><b>الأساسيات</b><ol><li>ارسم خطًا على أي حافة فارغة في دورك.</li><li>من يرسم الضلع الرابع لمعين يمتلكه ويحصل على دور إضافي.</li><li>أغلق المعين الذي يحمل سلاحًا لتحصل عليه، واستخدمه متى شئت.</li><li>حين يتبقى ربع الملعب تبدأ المنطقة الخطرة ويقصر وقت الدور.</li><li>إذا انتهى وقتك رُسم خط عشوائي في أسوأ موضع لك.</li></ol></div>
+  <div class="hs"><b>النقاط</b><div class="pt">المعين <span>١</span></div><div class="pt">المكعب: ثلاثة معينات متجاورة <span>+٥</span></div><div class="pt">الزهرة: ستة معينات حول نقطة <span>+١٢</span></div><div class="pt">سلسلة ثلاثة معينات متتالية <span>+١</span></div><div class="pt">سلسلة خمسة معينات متتالية <span>+٣</span></div><div class="note">المضاعف يضاعف كل النقاط ومنها مكافآت الأشكال.</div><div class="note" style="color:#F2D98B">الأبراج: في الحصن، من يقفل البرج الذهبي يأخذه ×٢ ويصير حارسه، وكل معين لاصق به يُقفل بعدها يعطي الحارس +١.</div></div>
+  <div class="hs"><b>الأسلحة</b><div class="pt">مضاعف: نقاطك ×٢ <span>دوران</span></div><div class="pt">وقت إضافي: +٤ ثوانٍ <span>٣ أدوار</span></div><div class="pt">تجميد: يفقد لاعب دوره التالي <span>دور</span></div><div class="pt">درع: من يقفل المعين المحمي يذهب لصاحب الدرع، ولا يُخطف <span>حتى ٣</span></div><div class="pt">فخ: يقصر وقت البقية <span>جولة</span></div><div class="pt">خطف: تأخذ معينًا من خصم متقدم <span>فوري</span></div><div class="pt">كاشف: يلوّن الخطوط الآمنة والخطرة <span>دورك</span></div><div class="pt">هدية الحظ الذهبية: مكافأة مفاجئة <span>مرة واحدة</span></div><div class="note">لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل. كل سلاح لم تستخدمه حتى النهاية يعطيك +٢.</div></div>
+  <div class="hs"><b>الوقت والمستوى</b><div class="pt">سهل جدًا · ١٥ ث · خطر ٩ ث <span>أخطاء ٥٥٪</span></div><div class="pt">سهل · ١٢ ث · خطر ٨ ث <span>٣٠٪</span></div><div class="pt">متوسط · ١٠ ث · خطر ٦ ث <span>١٠٪</span></div><div class="pt">صعب · ٨ ث · خطر ٥ ث <span>٣٪</span></div><div class="pt">خبير · ٧ ث · خطر ٤ ث <span>٠٪</span></div></div>
+</div></div>
+<div class="ov menuFx" id="start"><div class="box">
+  <div class="row"><h2>إعداد المباراة</h2><button class="ib back" id="setupBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="note" id="gtName" style="margin-top:-8px;color:#9FE6FF;font-weight:800"></div>
+  <div><div class="lbl">فرق ٢ ضد ٢</div><div class="seg" id="teamOn"></div></div>
+  <div id="teamRow"><div class="lbl">تشكيلة الفريقين</div><div class="seg" id="teamSeg"></div></div>
+  <div id="humRow"><div class="lbl">عدد اللاعبين</div><div class="seg" id="humSeg"></div></div>
+  <div id="botRow"><div class="lbl">عدد الخصوم (حاسوب)</div><div class="seg" id="botSeg"></div></div>
+  <div id="lvRow"><div class="lbl">ذكاء الحاسوب <span id="lvName" style="color:#E8F1FF;font-weight:700"></span></div><div class="seg" id="lvSeg"></div></div>
+  <div><div class="lbl">وقت الدور</div><div class="seg" id="tsSeg"></div></div>
+  <div><div class="lbl">عناصر الدعم</div><div class="seg" id="wpSeg"></div></div>
+  <div id="colRow"><div class="lbl" id="colLbl">لونك</div><div class="seg" id="whoSeg" style="margin-bottom:8px"></div><div class="honey" id="colSeg"></div><div class="note" id="colNote" style="margin-top:6px"></div></div>
+  <button class="btn" id="goBtn">ابدأ</button>
+  <div class="note">بالجوال: ضع إصبعك واسحبه حتى تختار الحافة، ثم ارفعه ليُرسم الخط. وبإصبعين تكبّر وتحرّك. بالحاسوب: انقر الحافة، واسحب بالفأرة للتحريك، والعجلة للتكبير.</div>
+</div></div>
+
+<div class="ov" id="settings"><div class="box">
+  <h2>الإعدادات</h2>
+  <div class="tabs" id="setTabs"><button data-t="scr" class="sel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg>الشاشة</button><button data-t="snd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>الصوت</button><button data-t="ctl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6"/></svg>التحكم</button><button data-t="acc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM12 6.5v.5M7.5 9.5l4.5 1 4.5-1M12 10.5v3.5l-2.5 4M12 14l2.5 4"/></svg>الوصول</button></div>
+  <div class="tpanel show" data-t="scr">
+    <div><div class="lbl">شكل المعينات</div><div class="styles" id="styleSeg"></div></div>
+    <div><div class="lbl">ملء الشاشة</div><div class="seg" id="fullSeg"></div></div>
+    <div><div class="lbl">توفير البطارية</div><div class="seg" id="ecoSeg"></div></div>
+  </div>
+  <div class="tpanel" data-t="snd">
+    <div><div class="lbl">الصوت</div><div class="seg" id="sndSeg"></div></div>
+    <div><div class="lbl">الموسيقى</div><div class="seg" id="musSeg"></div></div>
+    <div class="vol"><span>المؤثرات</span><input type="range" min="0" max="100" id="sSfx"><b id="sSfxN"></b></div>
+    <div class="vol"><span>الموسيقى</span><input type="range" min="0" max="100" id="sMus"><b id="sMusN"></b></div>
+  </div>
+  <div class="tpanel" data-t="ctl">
+    <div><div class="lbl">المكبّر</div><div class="seg" id="handSeg"></div></div>
+  </div>
+  <div class="tpanel" data-t="acc">
+    <div><div class="lbl">اللغة</div><div class="seg" id="langSeg"></div></div>
+    <div><div class="lbl">وضع عمى الألوان</div><div class="seg" id="cbSeg"></div></div>
+  </div>
+  <button class="btn" id="closeSet">تم</button>
+  <button class="btn alt" id="quitBtn">إنهاء المباراة</button>
+  <div class="note">الموسيقى: Eric Matyas (soundimage.org)، وUnder The Sun من Keys of Moon (CC BY 4.0). المؤثرات من Mixkit.</div>
+</div></div>
+
+<div class="ov modal" id="pauseOv"><div class="box pmenu">
+  <h2 id="pTitle" style="text-align:center;margin:0">متوقف مؤقتًا</h2><div class="note" id="pNote" style="text-align:center">الوقت متوقف حتى تعود.</div>
+  <div id="pMain">
+    <button class="btn" id="resumeBtn" style="width:100%;min-height:58px;font-size:20px">▶ متابعة</button>
+    <div class="ptiles"><button data-p="snd"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>الصوت</b><small id="pSndSub"></small></button><button data-p="set"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><b>الإعدادات</b><small>الشاشة · اللغة</small></button><button data-p="help"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><b>طريقة اللعب</b><small>القوانين والنقاط</small></button><button data-p="quit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><b>إنهاء المباراة</b><small>الرجوع للقائمة</small></button></div>
+  </div>
+  <div id="pSnd" style="display:none;flex-direction:column;gap:14px">
+    <div class="vol"><span>المؤثرات</span><input type="range" min="0" max="100" id="vSfx"><b id="vSfxN"></b></div>
+    <div class="vol"><span>الموسيقى</span><input type="range" min="0" max="100" id="vMus"><b id="vMusN"></b></div>
+    <button class="btn alt" id="pSndBack">رجوع</button>
+  </div>
+</div></div>
+<div class="ov" id="results"><div class="box">
+  <h2 id="resT"></h2><div id="resL" style="display:flex;flex-direction:column;gap:8px"></div>
+  <button class="btn" id="againBtn">جولة ثانية</button>
+  <button class="btn alt" id="viewBtn">اعرض الملعب</button>
+  <button class="btn alt" id="menuBtn">القائمة</button>
+</div></div>
+
+<div class="ov menuFx" id="studio"><div class="box">
+  <div class="row"><h2>استوديو الخرائط</h2><button class="ib back" id="stBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="note">خرائطك المحفوظة على جهازك · المس الخريطة لتعديلها</div>
+  <div id="stList"></div>
+</div></div>
+<div class="ov modal" id="cfm"><div class="box cfmBox"><div class="cfmIc">!</div><h3 id="cfmT"></h3><p class="note" id="cfmD"></p><div class="bRow"><button class="btn alt" id="cfmNo">إلغاء</button><button class="btn danger" id="cfmYes">احذف</button></div></div></div>
+<div class="ov modal" id="bDone"><div class="box bdBox"><div class="bdTop"><span class="ok">✓</span><span><h3>تم إنشاء الخريطة</h3><span class="note" id="bdName"></span></span></div>
+  <div class="bdPv" id="bdPv"></div><div class="bdGrid" id="bdGrid"></div><div class="note" id="bdTime" style="text-align:center"></div>
+  <div class="bRow"><button class="btn alt" id="bdOk">تم</button><button class="btn" id="bdPlay">العب الآن</button></div></div></div>
+<div class="ov" id="builder">
+  <div class="bTop"><button class="ib back" id="bBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><h2>مصمم الخرائط</h2><button class="sbtn" id="bClear">مسح</button></div>
+  <div class="note" style="text-align:center;padding:0 14px">إصبع واحد يرسم ويمسح · إصبعين للتكبير والتحريك · بالفأرة: العجلة للتكبير والزر الأيمن للتحريك</div>
+  <div style="position:relative;flex:1;display:flex;min-height:0"><svg id="bSvg"></svg><div class="bz"><button class="ib" id="bZin" aria-label="تكبير">＋</button><button class="ib" id="bZout" aria-label="تصغير">－</button><button class="ib" id="bFit" aria-label="ملاءمة">⤢</button></div></div>
+  <div class="bBot">
+    <div class="bInfo"><span id="bCount"></span><span id="bTime"></span></div>
+    <input id="bName" maxlength="18" placeholder="اسم الخريطة">
+    <div class="bRow"><button class="btn alt" id="bShare">رابط دعوة</button><button class="btn alt" id="bSave">حفظ</button><button class="btn" id="bPlay">العب</button></div>
+  </div>
+</div>
+<div class="ov menuFx" id="online"><div class="box">
+  <div class="row"><h2>عبر الإنترنت</h2><button class="ib back" id="onBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="prof"><span class="av" id="onAv">?</span><span class="pi"><input id="onName" maxlength="14" placeholder="اكتب اسمك"><span class="cd">كودك <b id="myCode"></b></span></span><button class="sbtn" id="shareCode" aria-label="مشاركة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.4M8.2 13.1l7.6 4.4"/></svg></button></div>
+  <div class="lbl" style="margin-bottom:-4px">غرفك</div>
+  <div class="rmL" id="myRooms"></div>
+  <button class="btn alt" id="onJoinT">انضم لغرفة</button>
+  <div class="xpand" id="joinBox"><div><div class="bRow"><input id="joinCode" class="code" maxlength="6" placeholder="كود الغرفة" autocomplete="off"><button class="btn" id="onJoin" style="flex:none;padding:0 22px">دخول</button></div></div></div>
+  <button class="btn" id="onCreate">أنشئ غرفة</button>
+  <div class="lbl" style="margin:4px 0 -4px">الأصدقاء</div>
+  <div class="plist" id="frList"></div>
+  <button class="sbtn" id="frT" style="align-self:flex-start;height:38px">＋ أضف صديقًا</button>
+  <div class="xpand" id="frBox"><div><div class="bRow"><input id="frCode" class="code" maxlength="9" placeholder="GRID-XXXX" autocomplete="off"><button class="btn alt" id="frAdd" style="flex:none;padding:0 22px">أضف</button></div><div class="note" style="margin-top:6px">أضف صديقك بكوده، وتظهر لك حالته وتقدر تدعوه لغرفتك.</div></div></div>
+  <div class="note" id="onNote"></div>
+</div></div>
+<div class="ov menuFx" id="gtype"><div class="box">
+  <div class="row"><h2>اختر اللعبة</h2><button class="ib back" id="gtBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="note" id="gtSub" style="margin-top:-6px"></div>
+  <div class="gtl" id="gtList"></div>
+</div></div>
+<div class="ov menuFx" id="roomSet"><div class="box">
+  <div class="row"><h2>إعداد الغرفة</h2><button class="ib back" id="rsBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="note" id="rsName" style="margin-top:-8px;color:#9FE6FF;font-weight:800"></div>
+  <div><div class="lbl">عدد اللاعبين</div><div class="seg" id="rsN"></div></div>
+  <div id="rsTeamRow"><div class="lbl">فرق ٢ ضد ٢</div><div class="seg" id="rsTeam"></div></div>
+  <div><div class="lbl">وقت الدور</div><div class="seg" id="rsT"></div></div>
+  <div><div class="lbl">عناصر الدعم</div><div class="seg" id="rsW"></div></div>
+  <button class="btn" id="rsGo">أنشئ الغرفة</button>
+</div></div>
+<div class="ov menuFx" id="lobby"><div class="box">
+  <div id="lbTimer"><i></i><span></span></div>
+  <div class="row"><h2>الغرفة <span class="code" id="lbCode"></span></h2><span style="display:flex;gap:6px"><button class="sbtn" id="lbCopy">نسخ الرابط</button><button class="sbtn" id="lbShare">مشاركة</button></span></div>
+  <div class="chips" id="lbInfo"></div>
+  <div class="note" id="lbNote" style="text-align:center;color:#F2D98B"></div>
+  <div class="slots" id="lbList"></div>
+  <div id="lbColRow"><div class="lbl" id="lbColLbl">اختر لونك</div><div class="honey" id="lbCols"></div></div>
+  <button class="btn" id="lbReady">جاهز</button>
+  <button class="btn alt" id="lbStart" style="display:none">ابدأ الآن</button>
+  <button class="btn alt" id="lbLeave">خروج من الغرفة</button>
+</div></div>
+<div class="ov menuFx modal" id="aboutOv"><div class="box" style="align-items:center;text-align:center;gap:12px">
+  <div class="mdbig"><span class="note">تطوير</span><img src="icons/mdsystems.png" alt="MD Systems" width="220" height="27"></div>
+  <h2 style="margin:4px 0 0">هيمنة الشبكة · Grid Dominion</h2>
+  <div class="note" id="aboutVer"></div>
+  <div class="fr" style="width:100%;justify-content:flex-start;gap:12px"><span class="av" style="--c:#4FD8FF">MA</span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px"><span class="note">تطوير</span><b>Mohammad M. Alamoudi</b><a href="mailto:md.aisystems@gmail.com" style="color:#9FE6FF">md.aisystems@gmail.com</a></span></div>
+  <div class="note">© 2026 MD Systems · جميع الحقوق محفوظة</div>
+  <button class="btn" id="aboutClose" style="width:100%">إغلاق</button>
+</div></div>
+<div class="ov modal" id="winOv"><div class="wbox">
+  <div class="conf" id="conf"></div>
+  <div class="wtop"><div id="wTrophy"></div><div class="vic" id="wVic">VICTORY</div><div class="wname" id="wName"></div></div>
+  <div class="wlist" id="wList"></div>
+  <div class="wstats" id="wStats"></div>
+  <div class="wbtns"><button class="btn" id="wAgain">جولة ثانية</button><div class="wrow"><button class="btn alt" id="wView">اعرض الملعب</button><button class="btn alt" id="wMenu">القائمة</button></div></div>
+</div></div>
+<div id="cdown"></div><div id="waitBar"></div>
+<div id="invite"><span id="invTxt"></span><button class="sbtn" id="invYes" style="background:#4FD8FF;color:#06202A;border:0">انضم</button><button class="sbtn" id="invNo">لاحقًا</button></div>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@8.22.0/dist/pixi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script>/*@JS*/</script>
+</body>
+</html>

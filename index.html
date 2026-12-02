@@ -13,49 +13,46 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: arcade night, calm grid that wakes up when you score
+<style>/* VOICE: arcade night, calm grid that wakes up when you score
    IDEA: an isometric glass cube field fought over like a fighting-game arena
    PICTURE: the board full screen under a fighting-game HUD, weapons dock at the thumb
    COLOUR and TYPE: navy #070D1C, neutral white-blue lines, 8 player neons, Tajawal
    LAYOUT: HUD top, board fills, dock and minimap bottom */
-:root{color-scheme:dark;--bg:#070D1C;--panel:#0B1428;--ink:#E8F1FF;--mute:#8FA6CC;--line:rgba(140,180,255,.22);--tc:#9FD2FF}
+:root{color-scheme:dark;--tc:#9FD2FF;
+  /* design tokens: use these instead of raw numbers */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;
+  --r-sm:12px;--r-md:16px;--r-lg:20px;--r-xl:24px;
+  --h-btn:52px;--h-chip:44px;--h-sm:36px;--h-ib:40px;
+  --t-title:24px;--t-body:15px;--t-label:13px;--t-note:12px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 Tajawal,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#hudTop{position:fixed;top:0;left:0;right:0;height:180px;background:linear-gradient(180deg,#070D1C 0%,rgba(7,13,28,.88) 48%,rgba(7,13,28,0));pointer-events:none;z-index:4}
+#hudTop{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,#070D1C 0%,rgba(7,13,28,.88) 48%,rgba(7,13,28,0));pointer-events:none;z-index:4}
 #hudTop.dz{background:linear-gradient(180deg,#14040a 0%,rgba(20,4,10,.85) 48%,rgba(20,4,10,0))}
-.side{position:fixed;top:14px;width:min(36vw,150px);display:flex;flex-direction:column;gap:7px;z-index:5}
-#colR{right:12px}#colL{left:12px}
-.bar{height:36px;display:flex;align-items:center;padding:0 12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);opacity:.85;transition:all .25s}
-#colR .bar{transform:skewX(-14deg);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 32%,transparent),color-mix(in srgb,var(--c) 6%,transparent))}
-#colL .bar{transform:skewX(14deg);background:linear-gradient(270deg,color-mix(in srgb,var(--c) 32%,transparent),color-mix(in srgb,var(--c) 6%,transparent))}
-.bar.on{opacity:1;border-color:var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent)}
-.bar.tg{outline:2px dashed #fff;outline-offset:2px;cursor:pointer;opacity:1}
-.bin{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;min-width:0}
-#colR .bin{transform:skewX(14deg)}#colL .bin{transform:skewX(-14deg)}
+.side{position:fixed;display:flex;flex-direction:column;z-index:5}
 .nm{font-size:13px;font-weight:800;color:#fff;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .tag{font-size:9px;font-weight:800;color:#070D1C;background:var(--c);padding:0 4px;border-radius:4px}
 .sc{font-size:19px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .bn{display:flex;gap:6px;font-size:12px;font-weight:800;color:#E9F0FF;align-items:center}
 .bn bdi{unicode-bidi:isolate}
 .msl{display:flex;gap:1px}
-.sub{display:flex;gap:10px;align-items:center;padding:2px 6px 0}
-.sub .bn{font-size:15px;gap:10px}
-.sub .bn svg{width:20px;height:21px}
-#ctr{position:fixed;top:6px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:5}
+#ctr{position:fixed;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:5}
 #ctrRow{display:flex;align-items:center;gap:10px;margin-top:2px}
-#pauseBtn{width:46px;height:46px;border-radius:15px;border:1.5px solid rgba(159,230,255,.55);background:rgba(11,20,40,.75);color:#E8F1FF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(79,216,255,.18);transition:transform .15s}#pauseBtn:active{transform:scale(.9)}
-#fxRow{display:flex;gap:10px}
+#pauseBtn{border:1.5px solid rgba(159,230,255,.55);background:rgba(11,20,40,.75);color:#E8F1FF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(79,216,255,.18);transition:transform .15s}
+#pauseBtn:active{transform:scale(.9)}
+#fxRow{display:flex}
 #fxRow div{display:flex;flex-direction:column;align-items:center}
-#fxRow span{font-size:10px;font-weight:800;white-space:nowrap}
+#fxRow span{font-weight:800;white-space:nowrap}
 #tools{position:fixed;top:100px;left:12px;display:flex;gap:6px;z-index:5}
-.ib{width:36px;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(11,20,40,.7);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib{width:var(--h-ib);height:var(--h-ib);flex:none;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(11,20,40,.7);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .info{font-size:11px;color:#9AB0D4;white-space:nowrap}
 #dock{position:fixed;right:14px;bottom:18px;width:150px;height:110px;z-index:5}
 #dock:empty{display:none}
 #dock button{position:absolute;width:52px;height:57px;padding:0;border:0;background:none;cursor:pointer}
-#dock button:nth-child(1){right:0;bottom:0}#dock button:nth-child(2){right:56px;bottom:0}#dock button:nth-child(3){right:28px;bottom:46px}#dock button:nth-child(4){right:84px;bottom:46px}
+#dock button:nth-child(1){right:0;bottom:0}
+#dock button:nth-child(2){right:56px;bottom:0}
+#dock button:nth-child(3){right:28px;bottom:46px}
+#dock button:nth-child(4){right:84px;bottom:46px}
 #dock button:disabled{cursor:default}
 #chance,#toast{position:fixed;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;white-space:nowrap}
 #chance{padding:5px 14px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4);display:none;animation:pulse 1.2s infinite}
@@ -66,17 +63,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #ban{position:fixed;left:0;right:0;top:44%;text-align:center;font-weight:800;font-size:44px;pointer-events:none;opacity:0;z-index:9;-webkit-text-stroke:6px #070D1C;paint-order:stroke fill}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:12}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0}
-.ov{position:fixed;inset:0;background:rgba(4,8,18,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov{position:fixed;inset:0;background:rgba(4,8,18,.82);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;z-index:20;padding:calc(var(--st) + var(--s2)) var(--s4) var(--s4)}
+.ov.modal{align-items:center;padding:var(--s4)}
 .ov.show{display:flex}
-.box{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
+.box{width:min(100%,420px);border-radius:var(--r-xl);padding:var(--s5);display:flex;flex-direction:column;max-height:100%;overflow:auto}
 .box h1{margin:0;font-size:42px;line-height:1.05;font-weight:800}
-.box h2{margin:0;font-size:26px;font-weight:800}
-.lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}
-.chip.sel{border-color:#9FD2FF;background:rgba(159,210,255,.14)}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.cc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 6px;border:0;border-radius:14px;background:none;cursor:pointer;color:var(--ink);font:700 12px Tajawal,sans-serif;transition:transform .08s}
+.box h2{margin:0;font-size:var(--t-title);font-weight:800;line-height:1.2}
+.lbl{font-size:var(--t-label);color:var(--mute);margin-bottom:var(--s2)}
+.seg{display:flex;flex-wrap:wrap}
+.chip{padding:0 var(--s4);min-width:var(--h-chip);border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cc{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:14px;background:none;cursor:pointer;color:var(--ink);font:700 12px Tajawal,sans-serif;transition:transform .08s}
 .cc:active{transform:scale(.9) translateY(2px)}
 .cc svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 70%,transparent));transition:filter .2s}
 .cc.sel svg{filter:drop-shadow(0 0 14px var(--c))}
@@ -84,55 +81,57 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cc.sel .st,.cc.tk .st{color:#070D1C;background:var(--c)}
 .cc.tk{opacity:.55}
-.btn{min-height:50px;border-radius:16px;border:0;background:#9FD2FF;color:#070D1C;font:800 18px Tajawal,sans-serif;cursor:pointer}
-.btn.alt{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+.btn{min-height:var(--h-btn);padding:0 var(--s4);border-radius:var(--r-md);font:800 17px Tajawal,sans-serif;cursor:pointer}
 .rr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.note{font-size:12px;color:var(--mute)}
-#endBar{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:15;display:none;gap:8px}
+.note{font-size:var(--t-note);color:var(--mute);line-height:1.5}
+#endBar{position:fixed;left:50%;transform:translateX(-50%);z-index:15;display:none}
 #endBar .btn{padding:0 18px;white-space:nowrap}
 button:focus-visible{outline:2px solid #9FD2FF;outline-offset:2px}
 #home{display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;background:radial-gradient(ellipse at 50% 30%,#123063 0%,#0A1733 45%,#050A16 100%);backdrop-filter:none;overflow-x:hidden;overflow-y:auto}
 #home.show{display:flex}
-.stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stars i{position:absolute;top:-20px;border-radius:2px;background:linear-gradient(180deg,rgba(159,230,255,0),rgba(159,230,255,.9));animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
-#tap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#123063 0%,#0A1733 50%,#050A16 100%);cursor:pointer}
-.tapIn{display:flex;flex-direction:column;align-items:center;gap:18px}
-.tapLogo{font-size:54px;font-weight:800;text-shadow:0 0 26px rgba(79,216,255,.55)}
-.tapTxt{font-size:16px;color:#9FE6FF;animation:blink 1.4s ease-in-out infinite}
+#tap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tapIn{display:flex;flex-direction:column;align-items:center}
+.tapTxt{font-size:16px;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
-.htop{position:relative;display:flex;justify-content:space-between;padding:16px}
-.hb{height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(159,230,255,.25);background:rgba(255,255,255,.05);color:#E8F1FF;font:700 13px Tajawal,sans-serif;cursor:pointer}
-.hb:disabled{opacity:.45}
-.hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2vh}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:2vh}
 .cubeWrap{--s:62px;width:110px;height:110px;display:flex;align-items:center;justify-content:center;position:relative}
-.cubeWrap::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(79,216,255,.28),rgba(79,216,255,0) 65%)}
+.cubeWrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(79,216,255,.28),rgba(79,216,255,0) 65%)}
 .cube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:spin 10s linear infinite}
-.cube b{position:absolute;inset:0;border:1.6px solid #9FE6FF;background:rgba(79,216,255,.10);box-shadow:inset 0 0 22px rgba(79,216,255,.35),0 0 14px rgba(79,216,255,.35)}
+.cube b{position:absolute;inset:0}
 @keyframes spin{from{transform:rotateX(-35.26deg) rotateY(45deg)}to{transform:rotateX(-35.26deg) rotateY(405deg)}}
 .hero h1{margin:6px 0 0;font-size:40px;line-height:1;font-weight:800}
-.sub2{font-size:13px;color:#9FE6FF;letter-spacing:3px}
-.modes{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 18px;margin:auto 0 calc(16px + env(safe-area-inset-bottom));width:min(100%,440px);align-self:center}
-.mb{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.05);color:#E8F1FF;border:1px solid rgba(159,230,255,.25);font-family:inherit;cursor:pointer;position:relative}
-.mb span{display:flex;flex-direction:column;align-items:flex-start}.mb b{font-size:17px}.mb small{font-size:12px;opacity:.75}
-.mb svg{color:#9FE6FF;flex:none}
-.mb.pri{background:#4FD8FF;color:#06202A;border:0;box-shadow:0 0 24px rgba(79,216,255,.45)}.mb.pri svg{color:#06202A}
+.modes{position:relative;flex-direction:column;align-self:center}
+.mb{display:flex;align-items:center;gap:14px;width:100%;text-align:start;color:#E8F1FF;font-family:inherit;cursor:pointer;position:relative}
+.mb span{display:flex;flex-direction:column;align-items:flex-start}
+.mb b{font-size:17px}
+.mb small{font-size:12px;opacity:.75}
+.mb svg{flex:none}
 .mb:disabled{opacity:.55;cursor:default}
 .mb em{position:absolute;left:14px;font-style:normal;font-size:11px;font-weight:800;color:#9FE6FF;border:1px solid rgba(159,230,255,.4);border-radius:8px;padding:1px 8px}
-.hs{display:flex;flex-direction:column;gap:6px}.hs>b{font-size:18px}
+.hs{display:flex;flex-direction:column;gap:6px}
+.hs>b{font-size:18px}
 .hs ol{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#D3DEF2}
-.pt{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px}.pt span{color:#9FE6FF;font-weight:800;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.cube,.stars i{animation:none}}
+.pt{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:14px}
+.pt span{color:#9FE6FF;font-weight:800;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .cube{animation:none}
+}
 .modes{display:grid;grid-template-columns:1fr 1fr}
 #mCpu,#mBuild{grid-column:1/-1}
 #mLocal,#mOnline{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;min-height:96px}
 #mLocal small,#mOnline small{font-size:11px;line-height:1.35}
 #mBuild{padding:8px 16px;background:transparent;border-style:dashed}
 #mBuild small{display:none}
-@media (max-height:720px){.cubeWrap{--s:44px;width:78px;height:78px}.hero h1{font-size:32px}.mb{padding:8px 14px}.mb b{font-size:15px}#mLocal,#mOnline{min-height:80px;padding:10px 12px}.modes{gap:6px}}
+@media (max-height:720px){
+  .cubeWrap{--s:44px;width:78px;height:78px}
+  .hero h1{font-size:32px}
+  .mb{padding:8px 14px}
+  .mb b{font-size:15px}
+  #mLocal,#mOnline{min-height:80px;padding:10px 12px}
+  .modes{gap:6px}
+}
 html[dir=ltr] .ib.back{transform:scaleX(-1)}
-.boards{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.boards::-webkit-scrollbar{display:none}
 .bd{flex:none;width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 12px Tajawal,sans-serif;cursor:pointer;position:relative}
 .bd.sel{border-color:#9FD2FF;background:rgba(159,210,255,.14);box-shadow:0 0 14px rgba(159,210,255,.25)}
 .bd small{font-size:10px;color:var(--mute);font-weight:700;white-space:nowrap}
@@ -142,11 +141,13 @@ html[dir=ltr] .ib.back{transform:scaleX(-1)}
 .bTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 6px}
 .bTop h2{margin:0;font-size:22px}
 #bSvg{flex:1;width:100%;height:100%;touch-action:none;display:block}
-.bz{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:10px}.bz .ib{width:44px;height:44px;font-size:20px;border-radius:14px}
+.bz{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:10px}
+.bz .ib{width:44px;height:44px;font-size:20px;border-radius:14px}
 #bSvg path{cursor:pointer;transition:fill .12s}
 .bBot{display:flex;flex-direction:column;gap:8px;padding:8px 14px 18px}
 .bBot input,.on input{height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 16px Tajawal,sans-serif;padding:0 14px;width:100%}
-.bRow{display:flex;gap:8px}.bRow .btn{flex:1}
+.bRow{display:flex;gap:8px}
+.bRow .btn{flex:1}
 .bInfo{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#9FE6FF;direction:ltr;unicode-bidi:isolate}
 .plist{display:flex;flex-direction:column;gap:6px}
@@ -155,19 +156,23 @@ html[dir=ltr] .ib.back{transform:scaleX(-1)}
 .rdy{font-size:11px;font-weight:800;padding:1px 8px;border-radius:8px;background:#3DFFB5;color:#05231a}
 .wait{font-size:11px;font-weight:800;padding:1px 8px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}
 .fr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.04)}
-.dot{width:8px;height:8px;border-radius:50%;background:#56607a;display:inline-block;margin-inline-end:6px}.dot.on{background:#3DFFB5;box-shadow:0 0 8px #3DFFB5}
-.sbtn{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:700 13px Tajawal,sans-serif;cursor:pointer;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#56607a;display:inline-block;margin-inline-end:6px}
+.dot.on{background:#3DFFB5;box-shadow:0 0 8px #3DFFB5}
+.sbtn{height:var(--h-sm);padding:0 var(--s3);border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:700 13px Tajawal,sans-serif;cursor:pointer;white-space:nowrap}
 #waitBar{position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:12;display:none;padding:8px 16px;border-radius:14px;background:rgba(11,20,40,.92);border:1px solid #FFC83D;color:#FFE59A;font:800 14px Tajawal,sans-serif;white-space:nowrap;box-shadow:0 0 18px rgba(255,200,61,.3)}
-.arenas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 8px;scrollbar-width:none}.arenas::-webkit-scrollbar{display:none}
+.arenas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 8px;scrollbar-width:none}
+.arenas::-webkit-scrollbar{display:none}
 .ar{flex:none;width:168px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 10px 10px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));color:var(--ink);font:700 14px Tajawal,sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),border-color .3s,box-shadow .3s,opacity .3s;opacity:.72;transform:scale(.94)}
 .ar.sel{opacity:1;transform:scale(1);border-color:#9FE6FF;box-shadow:0 0 0 1px rgba(159,230,255,.35),0 10px 30px rgba(79,216,255,.22)}
-.ar.sel::after{content:'';position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:sheen 3.2s ease-in-out infinite}
+.ar.sel::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:sheen 3.2s ease-in-out infinite}
 @keyframes sheen{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
 .ar .pv{display:flex;justify-content:center;align-items:center;height:104px;border-radius:12px;background:radial-gradient(circle at 50% 60%,rgba(79,216,255,.14),transparent 70%)}
 .ar.sel .pv svg{animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-4px) scale(1.03)}}
-.ar b{font-size:16px}.ar .d{font-size:11px;color:var(--mute);font-weight:700;line-height:1.35;min-height:30px}
-.ar .st{display:flex;flex-wrap:wrap;gap:4px}.ar .st span,.chips span{font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(159,230,255,.12);color:#BFEFFF;white-space:nowrap}
+.ar b{font-size:16px}
+.ar .d{font-size:11px;color:var(--mute);font-weight:700;line-height:1.35;min-height:30px}
+.ar .st{display:flex;flex-wrap:wrap;gap:4px}
+.ar .st span,.chips span{font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(159,230,255,.12);color:#BFEFFF;white-space:nowrap}
 .ar .x{position:absolute;top:6px;left:8px;font-size:15px;color:#8FA6CC;z-index:2}
 .ar.add{justify-content:center;align-items:center;border-style:dashed;color:#9FE6FF;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -181,81 +186,95 @@ html[dir=ltr] .ib.back{transform:scaleX(-1)}
 #lbTimer{display:none;position:relative;height:30px;border-radius:12px;overflow:hidden;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.5)}
 #lbTimer i{position:absolute;inset:0;transform-origin:right;background:linear-gradient(90deg,#FFC83D,#FF9A3D);opacity:.35}
 #lbTimer span{position:relative;display:flex;height:100%;align-items:center;justify-content:center;font:800 13px Tajawal,sans-serif;color:#FFE59A}
-.foot{margin:0 auto calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;background:none;border:0;color:#7F93B8;font:600 11px Tajawal,sans-serif;cursor:pointer;direction:ltr}
-.mdlogo{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#4FD8FF,#7A5CFF);color:#070D1C;font:900 9px Tajawal,sans-serif}
-.mdbig{display:flex;flex-direction:column;align-items:center;gap:6px}.mdbig span{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#4FD8FF,#7A5CFF);color:#070D1C;font:900 30px Tajawal,sans-serif;box-shadow:0 0 30px rgba(122,92,255,.45)}.mdbig b{letter-spacing:4px;font-size:13px;color:#BFD0F0}
-.menuFx::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:repeating-linear-gradient(30deg,rgba(159,230,255,.05) 0 1px,transparent 1px 34px),repeating-linear-gradient(150deg,rgba(159,230,255,.05) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(159,230,255,.035) 0 1px,transparent 1px 59px);animation:drift 60s linear infinite}
-.menuFx::after{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(159,230,255,.06) 50%,transparent 65%) no-repeat;background-size:300% 100%;animation:sweep 9s ease-in-out infinite}
+.foot{display:flex;align-items:center;background:none;border:0;color:#7F93B8;font:600 11px Tajawal,sans-serif;cursor:pointer;direction:ltr}
+.mdbig{display:flex;flex-direction:column;align-items:center}
+.mdbig img{max-width:220px;height:auto}
+.mdbig b{letter-spacing:4px;font-size:13px;color:#BFD0F0}
+.menuFx::before{inset:0}
+.menuFx::after{content:"";position:fixed;inset:0;pointer-events:none;animation:sweep 9s ease-in-out infinite}
 .menuFx>*{position:relative;z-index:1}
-@keyframes drift{to{background-position:59px 34px,-59px 34px,59px 0}}@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes drift{to{background-position:59px 34px,-59px 34px,59px 0}}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 html.eco .menuFx::before,html.eco .menuFx::after,html.eco .ar.sel::after,html.eco .ar.sel .pv svg{animation:none}
-.cols{gap:4px!important}.cc{padding:2px 0 4px!important}.cc svg{width:54px;height:58px}
-.mb,.btn,.sbtn,.chip{transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .2s,box-shadow .2s}.mb:active,.btn:active,.sbtn:active,.chip:active{transform:scale(.96)}
+.cols{gap:4px !important}
+.cc{padding:2px 0 4px !important}
+.cc svg{width:54px;height:58px}
+.mb,.btn,.sbtn,.chip{transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .2s,box-shadow .2s}
+.mb:active,.btn:active,.sbtn:active,.chip:active{transform:scale(.96)}
 .pmenu{gap:14px}
 .ptiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.ptiles button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 8px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:Tajawal,sans-serif;cursor:pointer;transition:transform .15s}
-.ptiles button:active{transform:scale(.95)}.ptiles b{font-size:15px}.ptiles small{font-size:11px;color:var(--mute);font-weight:700}
+.ptiles button{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:Tajawal,sans-serif;cursor:pointer;transition:transform .15s}
+.ptiles button:active{transform:scale(.95)}
+.ptiles b{font-size:15px}
+.ptiles small{font-size:11px;color:var(--mute);font-weight:700}
 .ptiles svg{color:#9FE6FF}
-.vol{display:flex;align-items:center;gap:10px;font-weight:800}.vol span{width:80px}.vol input{flex:1;accent-color:#9FE6FF;height:28px}.vol b{width:44px;text-align:center;color:#9FE6FF}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:800 11.5px Tajawal,sans-serif;cursor:pointer}
+.vol{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-label);color:var(--mute);font-weight:700}
+.vol span{width:80px}
+.vol input{flex:1;accent-color:#9FE6FF;height:28px}
+.vol b{width:48px;text-align:center;color:#9FE6FF;font-size:14px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:800 11.5px Tajawal,sans-serif;cursor:pointer}
 .tabs button.sel{background:#9FE6FF;color:#070D1C;border-color:#9FE6FF}
-.tpanel{display:none;flex-direction:column;gap:14px}.tpanel.show{display:flex}
-.styles{display:flex;gap:10px}.styles button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:800 13px Tajawal,sans-serif;cursor:pointer}
+.tpanel{display:none;flex-direction:column;gap:14px}
+.tpanel.show{display:flex}
+.styles{display:flex;gap:10px}
+.styles button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:800 13px Tajawal,sans-serif;cursor:pointer}
 .styles button.sel{border-color:#9FE6FF;background:rgba(159,230,255,.12);box-shadow:0 0 16px rgba(159,230,255,.25)}
 .gtl{display:flex;flex-direction:column;gap:12px}
 .gt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;border:1.5px solid rgba(159,230,255,.22);background:linear-gradient(120deg,rgba(255,255,255,.07),rgba(255,255,255,.01));color:var(--ink);text-align:start;font-family:Tajawal,sans-serif;cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),border-color .2s,box-shadow .2s;animation:slotIn .45s cubic-bezier(.2,.9,.3,1.3) both}
-.gt:hover,.gt:focus-visible{border-color:#9FE6FF;box-shadow:0 0 24px rgba(79,216,255,.25)}.gt:active{transform:scale(.97)}
-.gt .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.gt b{font:900 22px Tajawal,sans-serif}.gt .d{font-size:12.5px;color:#9FB2D6;line-height:1.4}
-.gt .st{display:flex;gap:5px;flex-wrap:wrap}.gt .st span{font:800 11px Tajawal,sans-serif;padding:2px 8px;border-radius:8px;background:rgba(159,230,255,.12);color:#BFEFFF}
+.gt:hover,.gt:focus-visible{border-color:#9FE6FF;box-shadow:0 0 24px rgba(79,216,255,.25)}
+.gt:active{transform:scale(.97)}
+.gt .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gt b{font:900 22px Tajawal,sans-serif}
+.gt .d{font-size:12.5px;color:#9FB2D6;line-height:1.4}
+.gt .st{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.gt .st span{font:700 11.5px Tajawal,sans-serif;color:#BFEFFF}
+.gt .st span+span::before{content:'·';margin-inline-end:5px;color:var(--mute)}
 .gt .pv{flex:none;width:118px;height:100px;display:flex;align-items:center;justify-content:center}
 .gt .x{position:absolute;top:6px;left:10px;font-size:16px;color:#8FA6CC}
 .gt.add{justify-content:center;border-style:dashed;color:#9FE6FF;font:800 15px Tajawal,sans-serif;padding:14px}
-.honey{width:100%}.honey svg g{transition:opacity .2s}
+.honey{width:100%}
+.honey svg g{transition:opacity .2s}
 .wins{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:900;color:#FFD86B;margin-inline-start:4px}
-.chip.sel{background:#9FE6FF!important;color:#070D1C!important;border-color:#9FE6FF!important;font-weight:800}
-@media (min-width:900px) and (min-height:520px){
-  .ov .box{width:min(920px,92vw);max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;align-items:start}
-  .ov .box>.row,.ov .box>h2,.ov .box>.btn,.ov .box>.note,.ov .box>.gtl,.ov .box>#lbTimer,.ov .box>.chips,.ov .box>.slots,.ov .box>.tabs,.ov .box>.tpanel,.ov .box>#colRow,.ov .box>#lbColRow,.ov .box>#pMain,.ov .box>#pSnd,.ov .box>.fr,.ov .box>.mdbig{grid-column:1/-1}
-  .gtl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gt.add{grid-column:1/-1}
-  #pauseOv .box,#aboutOv .box,#helpOv .box{width:min(560px,92vw);display:flex}
-  .tpanel.show{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
-}
+.chip.sel{font-weight:800}
 body{padding:env(safe-area-inset-top) 0 0}
 :root{--bg:#050A18;--panel:rgba(14,28,62,.62);--ink:#EEF6FF;--mute:#93A8CF;--line:rgba(168,228,255,.2);--edge:#A8E4FF;--acc:#F2D98B}
-.ov.menuFx,#home,#tap{background:radial-gradient(ellipse at 62% 12%,rgba(200,150,255,.13),transparent 46%),radial-gradient(ellipse at 22% 88%,rgba(255,160,215,.06),transparent 40%),radial-gradient(ellipse at 50% 30%,#132E60 0%,#0A1A3C 48%,#050A18 100%)!important;backdrop-filter:none}
+.ov.menuFx,#home,#tap{background:radial-gradient(ellipse at 62% 12%,rgba(200,150,255,.13),transparent 46%),radial-gradient(ellipse at 22% 88%,rgba(255,160,215,.06),transparent 40%),radial-gradient(ellipse at 50% 30%,#132E60 0%,#0A1A3C 48%,#050A18 100%) !important;backdrop-filter:none}
 .box{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.35);gap:16px}
 .btn{background:linear-gradient(135deg,rgba(242,217,139,.30),rgba(242,217,139,.10));color:#FFF6DA;border:1px solid rgba(242,217,139,.75);box-shadow:0 0 22px rgba(242,217,139,.18),inset 0 1px 0 rgba(255,255,255,.2);text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .btn.alt{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);text-shadow:none}
 .mb{background:rgba(255,255,255,.045);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);padding:14px 16px;border-radius:18px}
 .mb svg{color:var(--edge)}
-.mb.pri{background:linear-gradient(135deg,rgba(242,217,139,.28),rgba(242,217,139,.08));color:#FFF6DA;border:1px solid rgba(242,217,139,.75);box-shadow:0 0 26px rgba(242,217,139,.22),inset 0 1px 0 rgba(255,255,255,.22)}.mb.pri svg{color:var(--acc)}
+.mb.pri{background:linear-gradient(135deg,rgba(242,217,139,.28),rgba(242,217,139,.08));color:#FFF6DA;border:1px solid rgba(242,217,139,.75);box-shadow:0 0 26px rgba(242,217,139,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+.mb.pri svg{color:var(--acc)}
 .mb.pri b{font-size:20px}
-.chip.sel{background:var(--edge)!important;color:#06162A!important;border-color:var(--edge)!important}
-.seg{gap:10px}.chip{min-height:46px}
+.chip.sel{background:var(--edge) !important;color:#06162A !important;border-color:var(--edge) !important}
+.seg{gap:var(--s2)}
+.chip{min-height:var(--h-chip)}
 .hwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:28px 22px 8px;width:min(100%,460px);align-self:center}
 .hero{margin:0;gap:4px}
 .hero .cubeWrap{--s:66px;width:120px;height:120px}
-.cube b{background:rgba(168,228,255,.05)!important;border:1.6px solid var(--edge)!important;box-shadow:0 0 12px rgba(168,228,255,.45),inset 0 0 18px rgba(168,228,255,.12)!important}
+.cube b{background:rgba(168,228,255,.05) !important;border:1.6px solid var(--edge) !important;box-shadow:0 0 12px rgba(168,228,255,.45),inset 0 0 18px rgba(168,228,255,.12) !important}
 .logo{font:900 30px Orbitron,Tajawal,sans-serif;letter-spacing:5px;color:#F4FBFF;text-shadow:0 0 22px rgba(168,228,255,.55);direction:ltr;white-space:nowrap;margin-top:10px}
 .logo span{display:inline-block}
-.sub2{color:var(--acc);letter-spacing:1px;font-weight:800;font-size:14px}
 .modes{margin:0;padding:0;width:100%;gap:12px}
 .hlinks{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .hlinks button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mute);font:700 13px Tajawal,sans-serif;cursor:pointer}
 .hlinks svg{width:17px;height:17px}
 .foot{margin:6px auto calc(14px + env(safe-area-inset-bottom))}
-#home .stars{display:none}
-.menuFx::before{content:'';position:fixed;left:-80%;right:-80%;bottom:-2%;top:auto;height:115%;pointer-events:none;opacity:1;transform:perspective(520px) rotateX(70deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(168,228,255,.30) 1.4px,transparent 1.4px),linear-gradient(90deg,rgba(168,228,255,.2) 1.4px,transparent 1.4px);background-size:58px 58px;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 70%);mask-image:linear-gradient(to top,#000 10%,transparent 70%);animation:floor 3s linear infinite}
+.menuFx::before{content:"";position:fixed;left:-80%;right:-80%;bottom:-2%;top:auto;height:115%;pointer-events:none;opacity:1;transform:perspective(520px) rotateX(70deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(168,228,255,.30) 1.4px,transparent 1.4px),linear-gradient(90deg,rgba(168,228,255,.2) 1.4px,transparent 1.4px);background-size:58px 58px;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 70%);mask-image:linear-gradient(to top,#000 10%,transparent 70%);animation:floor 3s linear infinite}
 @keyframes floor{from{background-position:0 0}to{background-position:0 58px}}
 .menuFx::after{background:linear-gradient(105deg,transparent 38%,rgba(200,170,255,.05) 50%,transparent 62%) no-repeat;background-size:300% 100%}
 #tap{flex-direction:column}
 .ldr{position:relative;width:150px;height:164px;display:flex;align-items:center;justify-content:center}
-.ldr svg{position:absolute;inset:0}.ldr .cubeWrap{--s:48px;width:90px;height:90px}
-.tapIn{gap:14px}.tapIn .logo{font-size:24px;margin-top:6px}
-.tapTxt{color:var(--mute);font-weight:700}.tapTxt.go{color:var(--acc);font-weight:800}
+.ldr svg{position:absolute;inset:0}
+.ldr .cubeWrap{--s:48px;width:90px;height:90px}
+.tapIn{gap:14px}
+.tapIn .logo{font-size:24px;margin-top:6px}
+.tapTxt{color:var(--mute);font-weight:700}
+.tapTxt.go{color:var(--acc);font-weight:800}
 .tip{max-width:300px;text-align:center;font-size:12.5px;color:#8696BC;line-height:1.6;min-height:40px}
 .ldFoot{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));font:600 10px Tajawal,sans-serif;color:#5D6E96;letter-spacing:2px}
-#winOv{background:rgba(3,8,20,.72);backdrop-filter:blur(6px)}
 .wbox{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}
 .wtop{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:1}
 .vic{font:900 14px Tajawal,sans-serif;letter-spacing:8px;color:var(--acc);direction:ltr}
@@ -263,40 +282,47 @@ body{padding:env(safe-area-inset-top) 0 0}
 .wlist{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
 .wr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);backdrop-filter:blur(10px)}
 .wr.first{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--c) 30%,transparent)}
-.wr .rk{width:18px;color:var(--mute);font-weight:800}.wr .dt{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.wr .rk{width:18px;color:var(--mute);font-weight:800}
+.wr .dt{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
 .wr .nm{flex:1;min-width:0;font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wr .wn{font-size:12px;font-weight:900;color:#FFD86B}.wr .sc{font:900 24px Tajawal,sans-serif;color:var(--c);min-width:44px;text-align:end}
-.wstats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.wstats span{font:800 12px Tajawal,sans-serif;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--mute)}
-.wbtns{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}.wbtns .btn{min-height:54px}.wrow{display:flex;gap:12px}.wrow .btn{flex:1;min-height:48px;font-size:15px}
-.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;animation:fall linear forwards}
+.wr .wn{font-size:12px;font-weight:900;color:#FFD86B}
+.wr .sc{font:900 24px Tajawal,sans-serif;color:var(--c);min-width:44px;text-align:end}
+.wstats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.wstats span{font:800 12px Tajawal,sans-serif;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--mute)}
+.wbtns{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.wbtns .btn{min-height:54px}
+.wrow{display:flex;gap:12px}
+.wrow .btn{flex:1;min-height:48px;font-size:15px}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 #endBar{gap:12px;bottom:calc(24px + env(safe-area-inset-bottom))}
 html.eco .menuFx::before{animation:none}
-.foot{flex-direction:column;gap:5px;opacity:.8}.foot .fl,.ldFoot span{font:700 10px Tajawal,sans-serif;color:#7F8FB3}
+.foot{flex-direction:column;gap:5px;opacity:.8}
+.foot .fl,.ldFoot span{font:700 10px Tajawal,sans-serif;color:#7F8FB3}
 .foot img,.ldFoot img{display:block;opacity:.85}
 .ldFoot{display:flex;flex-direction:column;align-items:center;gap:5px}
 .mdbig{gap:8px}
 #cdown{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:30;pointer-events:none;font:800 140px Tajawal,sans-serif;color:#fff;text-shadow:0 0 40px #4FD8FF}
 #invite{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:45;display:none;gap:10px;align-items:center;padding:10px 14px;border-radius:16px;background:#0B1428;border:1px solid #4FD8FF;box-shadow:0 0 24px rgba(79,216,255,.35);white-space:nowrap}
-
-
+/* the main action of long setup pages stays reachable */
+#goBtn,#rsGo{position:sticky;bottom:0;z-index:3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background-color:rgba(24,30,40,.97);box-shadow:0 -14px 22px 6px rgba(12,22,46,.85)}
+#bClear{height:var(--h-ib)}
 /* menu background: one fixed layer, GPU transform only (no per-frame repaint) */
-#mbg{position:fixed;inset:0;z-index:19;display:none;pointer-events:none;overflow:hidden;
- background:radial-gradient(ellipse 70% 45% at 78% 8%,rgba(176,120,255,.30),transparent 70%),radial-gradient(ellipse 60% 40% at 12% 92%,rgba(255,130,210,.16),transparent 70%),radial-gradient(ellipse at 50% 30%,#132E60 0%,#0A1A3C 48%,#050A18 100%)}
+#mbg{position:fixed;inset:0;z-index:19;display:none;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 70% 45% at 78% 8%,rgba(176,120,255,.30),transparent 70%),radial-gradient(ellipse 60% 40% at 12% 92%,rgba(255,130,210,.16),transparent 70%),radial-gradient(ellipse at 50% 30%,#132E60 0%,#0A1A3C 48%,#050A18 100%)}
 body:has(.ov.menuFx.show) #mbg{display:block}
 #mbg .fl{position:absolute;left:-100%;right:-100%;bottom:0;height:30%;perspective:700px;perspective-origin:50% 0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 45%);mask-image:linear-gradient(to bottom,transparent 0,#000 45%)}
-#mbg .fl i{position:absolute;left:0;right:0;top:0;height:300%;transform-origin:50% 0;transform:rotateX(72deg) translate3d(0,0,0);will-change:transform;
- background-image:linear-gradient(rgba(168,228,255,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(168,228,255,.38) 1.5px,transparent 1.5px);background-size:44px 44px;animation:flr 1.4s linear infinite}
-#mbg .fl::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(190,150,255,.9),rgba(168,228,255,.9),rgba(190,150,255,.9),transparent);box-shadow:0 0 18px 4px rgba(168,140,255,.45);z-index:1}
+#mbg .fl i{position:absolute;left:0;right:0;top:0;height:300%;transform-origin:50% 0;transform:rotateX(72deg) translate3d(0,0,0);will-change:transform;background-image:linear-gradient(rgba(168,228,255,.5) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(168,228,255,.38) 1.5px,transparent 1.5px);background-size:44px 44px;animation:flr 1.4s linear infinite}
+#mbg .fl::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(190,150,255,.9),rgba(168,228,255,.9),rgba(190,150,255,.9),transparent);box-shadow:0 0 18px 4px rgba(168,140,255,.45);z-index:1}
 @keyframes flr{from{transform:rotateX(72deg) translate3d(0,-44px,0)}to{transform:rotateX(72deg) translate3d(0,0,0)}}
 html.eco #mbg .fl i{animation:none}
-.ov.menuFx,#home{background:transparent!important}
-.menuFx::before,.menuFx::after{display:none!important;animation:none!important}
-
+.ov.menuFx,#home{background:transparent !important}
+.menuFx::before,.menuFx::after{display:none !important;animation:none !important}
 /* loader: black + small cube that flies into the menu */
-#tap{background:transparent!important}
+#tap{background:transparent !important}
 #tap .blk{position:absolute;inset:0;background:#000}
-#tap .tapIn{position:relative}#tap .ldFoot{z-index:1}
+#tap .tapIn{position:relative}
+#tap .ldFoot{z-index:1}
 #tap .ldr{width:60px;height:60px}
 #tap .ldr .cubeWrap{--s:33px;width:60px;height:60px}
 #tap .ldr .cubeWrap::before{opacity:.5}
@@ -307,48 +333,42 @@ html.eco #mbg .fl i{animation:none}
 #tap .tip{font-size:11.5px;color:#56658A;min-height:34px;max-width:270px}
 /* studio */
 #stList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.st{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 10px 8px;border-radius:18px;border:1.5px solid rgba(159,230,255,.2);background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.015));color:var(--ink);font-family:Tajawal,sans-serif;text-align:start;cursor:pointer;animation:slotIn .45s cubic-bezier(.2,.9,.3,1.3) both}
-.st .pv{height:96px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:radial-gradient(circle at 50% 55%,rgba(168,228,255,.12),transparent 70%)}
-.st .pv svg{max-width:100%;max-height:92px}
-.st b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .m{font-size:11.5px;color:var(--mute)}
-.st .acts{display:flex;gap:6px;margin-top:2px}
-.st .acts button{flex:1;height:32px;border-radius:10px;border:1px solid rgba(159,230,255,.2);background:rgba(255,255,255,.05);color:#CFE3FF;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.st .acts button.del{color:#FF9AA8;border-color:rgba(255,120,140,.28)}
-.st.new{align-items:center;justify-content:center;min-height:178px;border-style:dashed;border-color:rgba(242,217,139,.45);background:rgba(242,217,139,.05);color:var(--acc);font-weight:800;font-size:15px;gap:10px}
-.st.new .pl{width:52px;height:52px;border-radius:16px;border:1.5px solid rgba(242,217,139,.5);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:400}
+.stc{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 10px 8px;border-radius:18px;border:1.5px solid rgba(159,230,255,.2);background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.015));color:var(--ink);font-family:Tajawal,sans-serif;text-align:start;cursor:pointer;animation:slotIn .45s cubic-bezier(.2,.9,.3,1.3) both}
+.stc .pv{height:96px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:radial-gradient(circle at 50% 55%,rgba(168,228,255,.12),transparent 70%)}
+.stc .pv svg{max-width:100%;max-height:92px}
+.stc b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stc .m{font-size:11.5px;color:var(--mute)}
+.stc .acts{display:flex;gap:6px;margin-top:2px}
+.stc .acts button{flex:1;height:32px;border-radius:10px;border:1px solid rgba(159,230,255,.2);background:rgba(255,255,255,.05);color:#CFE3FF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stc .acts button.del{color:#FF9AA8;border-color:rgba(255,120,140,.28)}
+.stc.new{align-items:center;justify-content:center;min-height:178px;border-style:dashed;border-color:rgba(242,217,139,.45);background:rgba(242,217,139,.05);color:var(--acc);font-weight:800;font-size:15px;gap:10px}
+.stc.new .pl{width:52px;height:52px;border-radius:16px;border:1.5px solid rgba(242,217,139,.5);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:400}
 .stEmpty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;padding:6px 0 2px}
 #studio .box{width:min(100%,460px)}
-@media (min-width:900px){#studio .box{display:flex;width:min(760px,92vw)}#stList{grid-template-columns:repeat(3,1fr)}}
+
 /* confirm */
 #cfm{z-index:45}
 .cfmBox{align-items:center;text-align:center;width:min(100%,340px)}
-.cfmBox h3{margin:0;font-size:18px}.cfmBox p{margin:0}
+.cfmBox h3{margin:0;font-size:18px}
+.cfmBox p{margin:0}
 .cfmIc{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 26px Tajawal;color:#FF8A9A;border:1.5px solid rgba(255,120,140,.45);background:rgba(255,80,110,.08)}
 .cfmBox .bRow{width:100%}
-.btn.danger{background:linear-gradient(180deg,rgba(255,110,135,.32),rgba(200,40,80,.28))!important;border:1px solid rgba(255,140,160,.6)!important;color:#FFE6EA!important}
-
-.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 2px;width:100%}
-.cgrid .cc{padding:0 0 2px!important;gap:1px}
-.cgrid .cc svg{width:100%;max-width:74px;height:auto;aspect-ratio:22/24}
-.cgrid .cc .nm{font:800 12.5px Tajawal,sans-serif;color:#DDE8FF}
-.cgrid .cc.sel .nm{color:var(--c)}
-.cgrid .cc .st{min-height:16px;line-height:16px}
-.cgrid .cc .st.e{visibility:hidden}
-
+.btn.danger{background:linear-gradient(180deg,rgba(255,110,135,.32),rgba(200,40,80,.28)) !important;border:1px solid rgba(255,140,160,.6) !important;color:#FFE6EA !important}
 /* glass inputs + thin scrollbars */
 input:not([type=range]):not([type=checkbox]),.bBot input,.on input{height:50px;border-radius:16px;border:1px solid rgba(168,228,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#EAF4FF;font:700 16px Tajawal,sans-serif;padding:0 16px;width:100%;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 18px rgba(120,170,255,.05);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
 input:not([type=range]):focus{border-color:rgba(168,228,255,.75);box-shadow:0 0 0 3px rgba(168,228,255,.14),inset 0 0 18px rgba(120,170,255,.08)}
 input::placeholder{color:#6C7DA6;opacity:1;font-weight:600}
-input.code{font-family:Orbitron,Tajawal,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase;direction:ltr;text-align:center;font-size:15px}
+input.code{font-family:Orbitron,Tajawal,sans-serif !important;letter-spacing:3px !important;text-transform:uppercase;direction:ltr;text-align:center;font-size:15px}
 *{scrollbar-width:thin;scrollbar-color:rgba(168,228,255,.28) transparent}
-::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(168,228,255,.35),rgba(190,150,255,.3));border-radius:6px}
 .prof{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;border:1px solid rgba(168,228,255,.16);background:rgba(255,255,255,.035)}
 .prof .av{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font:900 20px Tajawal;color:#070D1C;background:linear-gradient(135deg,#A8E4FF,#C9A8FF)}
 .prof .pi{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .prof .pi input{height:40px;font-size:15px;border-radius:12px;padding:0 12px}
-.prof .cd{font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center}.prof .cd b{font:700 13px Orbitron,monospace;letter-spacing:2px;color:#9FE6FF;direction:ltr}
+.prof .cd{font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.prof .cd b{font:700 13px Orbitron,monospace;letter-spacing:2px;color:#9FE6FF;direction:ltr}
 .prof .sbtn{flex:none;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:14px}
 .rmL{display:flex;flex-direction:column;gap:8px}
 .rm{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid rgba(168,228,255,.18);background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
@@ -358,81 +378,86 @@ input.code{font-family:Orbitron,Tajawal,sans-serif!important;letter-spacing:3px!
 .rm .xx{width:30px;height:30px;border-radius:10px;border:0;background:none;color:#7F8FB3;font-size:16px;cursor:pointer}
 .rmE{font-size:12.5px;color:#6F80A8;text-align:center;padding:12px;border:1px dashed rgba(168,228,255,.16);border-radius:16px}
 .xpand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
-.xpand>div{overflow:hidden;min-height:0}.xpand.open{grid-template-rows:1fr;opacity:1}
+.xpand>div{overflow:hidden;min-height:0}
+.xpand.open{grid-template-rows:1fr;opacity:1}
 .xpand .bRow{padding-top:2px}
 #online .box{gap:12px}
-
 #bDone{z-index:44}
 .bdBox{width:min(100%,380px);gap:12px}
-.bdTop{display:flex;align-items:center;gap:12px}.bdTop h3{margin:0;font-size:19px}
+.bdTop{display:flex;align-items:center;gap:12px}
+.bdTop h3{margin:0;font-size:19px}
 .bdTop .ok{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 20px Tajawal;color:#070D1C;background:linear-gradient(135deg,#A8E4FF,#C9A8FF);box-shadow:0 0 18px rgba(168,228,255,.5)}
-.bdPv{height:150px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(168,228,255,.14),transparent 70%)}.bdPv svg{max-height:146px;max-width:100%}
+.bdPv{height:150px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(168,228,255,.14),transparent 70%)}
+.bdPv svg{max-height:146px;max-width:100%}
 .bdGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bdGrid div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1px solid rgba(168,228,255,.16);background:rgba(255,255,255,.04)}
-.bdGrid b{font:900 20px Tajawal;color:#EAF4FF}.bdGrid span{font-size:11px;color:var(--mute);text-align:center}.bdGrid i{font-style:normal;color:var(--acc);font-weight:800}
-
-.prof .pi{border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
-@media (min-width:900px){.ov .box{width:min(480px,92vw)!important;display:flex!important;flex-direction:column}#stList{grid-template-columns:1fr 1fr!important}}
-
-.gt .rl{display:flex;flex-direction:column;gap:3px}.gt .rl i{font-style:normal;font-size:12px;color:#A9BBDD;line-height:1.35;padding-inline-start:12px;position:relative}
-.gt .rl i::before{content:'';position:absolute;inset-inline-start:0;top:.5em;width:5px;height:5px;transform:rotate(45deg);background:#A8E4FF;opacity:.7}
-.gt[data-id=fort] .rl i:nth-child(n+2)::before{background:#F2D98B;opacity:1}
-
+.bdGrid b{font:900 20px Tajawal;color:#EAF4FF}
+.bdGrid span{font-size:11px;color:var(--mute);text-align:center}
+.bdGrid i{font-style:normal;color:var(--acc);font-weight:800}
+.prof .pi{border:0 !important;padding:0 !important;background:none !important;box-shadow:none !important}
+.gt .rl{display:flex;flex-direction:column;gap:3px}
+.gt .rl i{font-style:normal;font-size:12px;color:#A9BBDD;line-height:1.35;padding-inline-start:12px;position:relative}
+.gt .rl i::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:5px;height:5px;transform:rotate(45deg);background:#A8E4FF;opacity:.7}
+.gt[data-id=fort] .rl i:nth-child(n/**/+2)::before{background:#F2D98B;opacity:1}
 /* HUD v3: wide player bars that point into the timer */
-.side{top:10px!important;width:calc(50vw - 50px)!important;max-width:300px;gap:5px!important}
-#colR{right:8px!important}#colL{left:8px!important}
-.pbar{position:relative;height:40px;display:flex;align-items:center;gap:6px;padding:0 10px;opacity:.82;transition:opacity .25s,filter .25s;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 10%,rgba(10,18,40,.7)));
-  border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
-#colR .pbar{direction:rtl;padding-left:20px}#colL .pbar{direction:ltr;padding-right:20px}
-#colR .pbar.hi{clip-path:polygon(18px 0,100% 0,100% 100%,0 100%);border-radius:0 12px 0 0}
-#colR .pbar.lo{clip-path:polygon(0 0,100% 0,100% 100%,18px 100%);border-radius:0 0 12px 0}
-#colL .pbar.hi{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 100%,0 100%);border-radius:12px 0 0 0}
-#colL .pbar.lo{clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);border-radius:0 0 0 12px}
-#colR.one .pbar.hi{clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);border-radius:0 12px 12px 0}
-#colL.one .pbar.hi{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:12px 0 0 12px}
+.pbar{position:relative;display:flex;align-items:center;gap:6px;padding:0 10px;opacity:.82;transition:opacity .25s,filter .25s;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 10%,rgba(10,18,40,.7)))}
+#colR .pbar{direction:rtl}
+#colL .pbar{direction:ltr}
+#colR .pbar.hi{border-radius:0 12px 0 0}
+#colR .pbar.lo{border-radius:0 0 12px 0}
+#colL .pbar.hi{border-radius:12px 0 0 0}
+#colL .pbar.lo{border-radius:0 0 0 12px}
+#colR.one .pbar.hi{border-radius:0 12px 12px 0}
+#colL.one .pbar.hi{border-radius:12px 0 0 12px}
 .pbar.on{opacity:1;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 70%,transparent));background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,rgba(10,18,40,.6)),color-mix(in srgb,var(--c) 18%,rgba(10,18,40,.6)))}
 .pbar.tg{outline:2px dashed #fff;outline-offset:-3px;cursor:pointer;opacity:1}
-.pbar .nm{flex:1 1 auto;min-width:46px;font-size:13.5px}.pbar .nm bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar .nm{flex:1 1 auto;min-width:46px;font-size:13.5px}
+.pbar .nm bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbar .sc{flex:none;font-size:20px;color:#fff}
-.pbar .msl{flex:none;display:flex;gap:1px}.pbar .msl svg{display:block}
-#fxRow{gap:14px!important}#fxRow span{font-size:11.5px!important}
-#pauseBtn{position:fixed;left:12px;bottom:126px;width:52px!important;height:52px!important;border-radius:50%!important;z-index:6;backdrop-filter:blur(6px)}
-#hudTop{height:150px}
-
-html.viewB #ctr,html.viewB #pauseBtn,html.viewB #dock,html.viewB #tools{display:none!important}
-#winOv{background:radial-gradient(ellipse at 50% 40%,rgba(10,20,46,.9),rgba(3,7,18,.96))!important;backdrop-filter:blur(14px)!important}
-#winOv .btn{background:linear-gradient(180deg,#16264A,#0E1A36)!important;border:1px solid rgba(168,228,255,.28)!important;opacity:1}
-#winOv .btn:not(.alt){background:linear-gradient(180deg,#3A3420,#221E12)!important;border-color:rgba(242,217,139,.7)!important;color:#F7E7B4!important}
-
+.pbar .msl{flex:none;display:flex;gap:1px}
+.pbar .msl svg{display:block}
+#fxRow{gap:14px !important}
+#fxRow span{font-size:11.5px !important}
+#pauseBtn{position:fixed;left:12px;bottom:126px;width:52px !important;height:52px !important;border-radius:50% !important;z-index:6;backdrop-filter:blur(6px)}
+html.viewB #ctr,html.viewB #pauseBtn,html.viewB #dock,html.viewB #tools{display:none !important}
+#winOv{background:radial-gradient(ellipse at 50% 40%,rgba(10,20,46,.9),rgba(3,7,18,.96)) !important;backdrop-filter:blur(14px) !important}
+#winOv .btn{background:linear-gradient(180deg,#16264A,#0E1A36) !important;border:1px solid rgba(168,228,255,.28) !important;opacity:1}
+#winOv .btn:not(.alt){background:linear-gradient(180deg,#3A3420,#221E12) !important;border-color:rgba(242,217,139,.7) !important;color:#F7E7B4 !important}
 html.viewB .pbar .tag{display:none}
-
 /* HUD v4: bars hug the timer hexagon with an even 6px gap */
-#ctr{top:6px!important}
-.side{top:10px!important;width:calc(50vw - 20px)!important;max-width:none!important;gap:6px!important}
-#colR{right:8px!important}#colL{left:8px!important}
-.pbar{height:40px;border-radius:0!important;border:0!important;box-shadow:none!important}
-#colR .pbar{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 42%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 12%,rgba(10,18,40,.7)))!important}#colL .pbar{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 42%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 12%,rgba(10,18,40,.7)))!important}
-#colR .pbar{padding-left:42px!important;padding-right:12px!important}#colL .pbar{padding-right:42px!important;padding-left:12px!important}
-#colR .pbar.hi{clip-path:polygon(0 0,100% 0,100% 100%,34px 100%,34px 19.6px)!important}
-#colR .pbar.lo{clip-path:polygon(34px 0,100% 0,100% 100%,0 100%,34px 20.4px)!important}
-#colL .pbar.hi{clip-path:polygon(0 0,100% 0,calc(100% - 34px) 19.6px,calc(100% - 34px) 100%,0 100%)!important}
-#colL .pbar.lo{clip-path:polygon(0 0,calc(100% - 34px) 0,calc(100% - 34px) 20.4px,100% 100%,0 100%)!important}
+.side{width:calc(50vw - 20px) !important;max-width:none !important;gap:6px !important}
+#colR{right:8px !important}
+#colL{left:8px !important}
+.pbar{height:40px;border-radius:0 !important;border:0 !important;box-shadow:none !important}
+#colR .pbar{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 42%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 12%,rgba(10,18,40,.7))) !important}
+#colL .pbar{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 42%,rgba(10,18,40,.7)),color-mix(in srgb,var(--c) 12%,rgba(10,18,40,.7))) !important}
+#colR .pbar{padding-left:42px !important;padding-right:12px !important}
+#colL .pbar{padding-right:42px !important;padding-left:12px !important}
+#colR .pbar.hi{clip-path:polygon(0 0,100% 0,100% 100%,34px 100%,34px 19.6px) !important}
+#colR .pbar.lo{clip-path:polygon(34px 0,100% 0,100% 100%,0 100%,34px 20.4px) !important}
+#colL .pbar.hi{clip-path:polygon(0 0,100% 0,calc(100% - 34px) 19.6px,calc(100% - 34px) 100%,0 100%) !important}
+#colL .pbar.lo{clip-path:polygon(0 0,calc(100% - 34px) 0,calc(100% - 34px) 20.4px,100% 100%,0 100%) !important}
 .side.one .pbar.hi{height:86px}
-#colR.one .pbar.hi{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34px 66.4px,34px 19.6px)!important}
-#colL.one .pbar.hi{clip-path:polygon(0 0,100% 0,calc(100% - 34px) 19.6px,calc(100% - 34px) 66.4px,100% 100%,0 100%)!important}
-.side.one .pbar .nm{font-size:16px}.side.one .pbar .sc{font-size:26px}
-@media (min-width:700px){.side{width:min(calc(50vw - 20px),330px)!important}#colR{right:calc(50vw - 12px - min(calc(50vw - 20px),330px))!important}#colL{left:calc(50vw - 12px - min(calc(50vw - 20px),330px))!important}}
-
+#colR.one .pbar.hi{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,34px 66.4px,34px 19.6px) !important}
+#colL.one .pbar.hi{clip-path:polygon(0 0,100% 0,calc(100% - 34px) 19.6px,calc(100% - 34px) 66.4px,100% 100%,0 100%) !important}
+.side.one .pbar .nm{font-size:16px}
+.side.one .pbar .sc{font-size:26px}
+@media (min-width:700px){
+  .side{width:min(calc(50vw - 20px),330px) !important}
+  #colR{right:calc(50vw - 12px - min(calc(50vw - 20px),330px)) !important}
+  #colL{left:calc(50vw - 12px - min(calc(50vw - 20px),330px)) !important}
+}
 #pMain{display:flex;flex-direction:column;gap:12px}
-#pMain .ptiles{margin-top:0!important;gap:12px!important;grid-auto-rows:1fr}
-.ptiles button{justify-content:center;padding:16px 10px!important}
+#pMain .ptiles{margin-top:0 !important;gap:12px !important;grid-auto-rows:1fr}
+.ptiles button{justify-content:center;padding:16px 10px !important}
 .ptiles button small,.ptiles button .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}
-
-.pbar svg.edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}.pbar.on svg.edge{opacity:1}
+.pbar svg.edge{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+.pbar.on svg.edge{opacity:1}
 /* keep HUD clear of the phone camera / notch */
 :root{--st:max(env(safe-area-inset-top),26px)}
-#ctr{top:calc(var(--st) - 4px)!important}.side{top:var(--st)!important}#hudTop{height:calc(150px + var(--st))!important}
+#ctr{top:calc(var(--st) - 4px) !important}
+.side{top:var(--st) !important}
+#hudTop{height:calc(150px + var(--st)) !important}
 </style>
 </head>
 <body><div id="mbg"><div class="fl"><i></i></div></div>
@@ -477,7 +502,7 @@ html.viewB .pbar .tag{display:none}
   <button class="foot" id="aboutBtn"><span class="fl">تطوير</span><img src="icons/mdsystems.png" alt="MD Systems" width="104" height="13"></button>
 </div>
 <div class="ov" id="helpOv"><div class="box" style="gap:16px">
-  <div class="row"><h2>طريقة اللعب</h2><button class="ib" id="helpClose" aria-label="إغلاق">×</button></div>
+  <div class="row"><h2>طريقة اللعب</h2><button class="ib back" id="helpClose" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="hs"><b>الأساسيات</b><ol><li>ارسم خطًا على أي حافة فارغة في دورك.</li><li>من يرسم الضلع الرابع لمعين يمتلكه ويحصل على دور إضافي.</li><li>أغلق المعين الذي يحمل سلاحًا لتحصل عليه، واستخدمه متى شئت.</li><li>حين يتبقى ربع الملعب تبدأ المنطقة الخطرة ويقصر وقت الدور.</li><li>إذا انتهى وقتك رُسم خط عشوائي في أسوأ موضع لك.</li></ol></div>
   <div class="hs"><b>النقاط</b><div class="pt">المعين <span>١</span></div><div class="pt">المكعب: ثلاثة معينات متجاورة <span>+٥</span></div><div class="pt">الزهرة: ستة معينات حول نقطة <span>+١٢</span></div><div class="pt">سلسلة ثلاثة معينات متتالية <span>+١</span></div><div class="pt">سلسلة خمسة معينات متتالية <span>+٣</span></div><div class="note">المضاعف يضاعف كل النقاط ومنها مكافآت الأشكال.</div><div class="note" style="color:#F2D98B">الأبراج: في الحصن، من يقفل البرج الذهبي يأخذه ×٢ ويصير حارسه، وكل معين لاصق به يُقفل بعدها يعطي الحارس +١.</div></div>
   <div class="hs"><b>الأسلحة</b><div class="pt">مضاعف: نقاطك ×٢ <span>دوران</span></div><div class="pt">وقت إضافي: +٤ ثوانٍ <span>٣ أدوار</span></div><div class="pt">تجميد: يفقد لاعب دوره التالي <span>دور</span></div><div class="pt">درع: من يقفل المعين المحمي يذهب لصاحب الدرع، ولا يُخطف <span>حتى ٣</span></div><div class="pt">فخ: يقصر وقت البقية <span>جولة</span></div><div class="pt">خطف: تأخذ معينًا من خصم متقدم <span>فوري</span></div><div class="pt">كاشف: يلوّن الخطوط الآمنة والخطرة <span>دورك</span></div><div class="pt">هدية الحظ الذهبية: مكافأة مفاجئة <span>مرة واحدة</span></div><div class="note">لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل. كل سلاح لم تستخدمه حتى النهاية يعطيك +٢.</div></div>
@@ -524,11 +549,11 @@ html.viewB .pbar .tag{display:none}
   <div class="note">الموسيقى: Eric Matyas (soundimage.org)، وUnder The Sun من Keys of Moon (CC BY 4.0). المؤثرات من Mixkit.</div>
 </div></div>
 
-<div class="ov" id="pauseOv"><div class="box pmenu">
+<div class="ov modal" id="pauseOv"><div class="box pmenu">
   <h2 id="pTitle" style="text-align:center;margin:0">متوقف مؤقتًا</h2><div class="note" id="pNote" style="text-align:center">الوقت متوقف حتى تعود.</div>
   <div id="pMain">
     <button class="btn" id="resumeBtn" style="width:100%;min-height:58px;font-size:20px">▶ متابعة</button>
-    <div class="ptiles"><button data-p="snd"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>الصوت</b><small id="pSndSub"></small></button><button data-p="set"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><b>الإعدادات</b><small>الشاشة · التحكم · اللغة</small></button><button data-p="help"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><b>طريقة اللعب</b><small>القوانين والنقاط</small></button><button data-p="quit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><b>إنهاء المباراة</b><small>الرجوع للقائمة</small></button></div>
+    <div class="ptiles"><button data-p="snd"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>الصوت</b><small id="pSndSub"></small></button><button data-p="set"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><b>الإعدادات</b><small>الشاشة · اللغة</small></button><button data-p="help"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><b>طريقة اللعب</b><small>القوانين والنقاط</small></button><button data-p="quit"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg><b>إنهاء المباراة</b><small>الرجوع للقائمة</small></button></div>
   </div>
   <div id="pSnd" style="display:none;flex-direction:column;gap:14px">
     <div class="vol"><span>المؤثرات</span><input type="range" min="0" max="100" id="vSfx"><b id="vSfxN"></b></div>
@@ -548,8 +573,8 @@ html.viewB .pbar .tag{display:none}
   <div class="note">خرائطك المحفوظة على جهازك · المس الخريطة لتعديلها</div>
   <div id="stList"></div>
 </div></div>
-<div class="ov" id="cfm"><div class="box cfmBox"><div class="cfmIc">!</div><h3 id="cfmT"></h3><p class="note" id="cfmD"></p><div class="bRow"><button class="btn alt" id="cfmNo">إلغاء</button><button class="btn danger" id="cfmYes">احذف</button></div></div></div>
-<div class="ov" id="bDone"><div class="box bdBox"><div class="bdTop"><span class="ok">✓</span><span><h3>تم إنشاء الخريطة</h3><span class="note" id="bdName"></span></span></div>
+<div class="ov modal" id="cfm"><div class="box cfmBox"><div class="cfmIc">!</div><h3 id="cfmT"></h3><p class="note" id="cfmD"></p><div class="bRow"><button class="btn alt" id="cfmNo">إلغاء</button><button class="btn danger" id="cfmYes">احذف</button></div></div></div>
+<div class="ov modal" id="bDone"><div class="box bdBox"><div class="bdTop"><span class="ok">✓</span><span><h3>تم إنشاء الخريطة</h3><span class="note" id="bdName"></span></span></div>
   <div class="bdPv" id="bdPv"></div><div class="bdGrid" id="bdGrid"></div><div class="note" id="bdTime" style="text-align:center"></div>
   <div class="bRow"><button class="btn alt" id="bdOk">تم</button><button class="btn" id="bdPlay">العب الآن</button></div></div></div>
 <div class="ov" id="builder">
@@ -601,7 +626,7 @@ html.viewB .pbar .tag{display:none}
   <button class="btn alt" id="lbStart" style="display:none">ابدأ الآن</button>
   <button class="btn alt" id="lbLeave">خروج من الغرفة</button>
 </div></div>
-<div class="ov menuFx" id="aboutOv"><div class="box" style="align-items:center;text-align:center;gap:12px">
+<div class="ov menuFx modal" id="aboutOv"><div class="box" style="align-items:center;text-align:center;gap:12px">
   <div class="mdbig"><span class="note">تطوير</span><img src="icons/mdsystems.png" alt="MD Systems" width="220" height="27"></div>
   <h2 style="margin:4px 0 0">هيمنة الشبكة · Grid Dominion</h2>
   <div class="note" id="aboutVer"></div>
@@ -609,7 +634,7 @@ html.viewB .pbar .tag{display:none}
   <div class="note">© 2026 MD Systems · جميع الحقوق محفوظة</div>
   <button class="btn" id="aboutClose" style="width:100%">إغلاق</button>
 </div></div>
-<div class="ov" id="winOv"><div class="wbox">
+<div class="ov modal" id="winOv"><div class="wbox">
   <div class="conf" id="conf"></div>
   <div class="wtop"><div id="wTrophy"></div><div class="vic" id="wVic">VICTORY</div><div class="wname" id="wName"></div></div>
   <div class="wlist" id="wList"></div>
@@ -641,7 +666,7 @@ let cfg={full:true,sfxVol:1,musVol:1,bots:2,lvl:3,col:2,style:'D',motion:true,so
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('shabaka2')||'{}'))}catch(e){}
 if(cfg.mode!=='local')cfg.mode='cpu';cfg.bg='dots';cfg.board='island';cfg.motion=true;if(cfg.sfxVol==null)cfg.sfxVol=1;if(cfg.musVol==null)cfg.musVol=1;if(!['classic','fort'].includes(cfg.shape)&&!String(cfg.shape).startsWith('u:'))cfg.shape='classic';if(![8,10,12,15].includes(cfg.tsec))cfg.tsec=10;
 const save=()=>{try{localStorage.setItem('shabaka2',JSON.stringify(cfg))}catch(e){}};
-const EN={"تبدأ المباراة لما يكتمل {0} لاعبين · بانتظار {1}": "The match starts when {0} players are in · waiting for {1}", "الفرق تحتاج ٤ لاعبين · بانتظار {0}": "Teams need 4 players \u00b7 waiting for {0}", "لون فريقك": "Your team color", "قائد الفريق يختار اللون": "The team leader picks the color", "العودة للغرفة": "Back to room", "خروج من الغرفة": "Leave room", "مؤثرات {0}٪ · موسيقى {1}٪": "SFX {0}% \u00b7 Music {1}%", "{0} يحرس برجًا": "{0} now guards a tower", "+١ للحارس {0}": "+1 to guard {0}", "بدون أبراج · سباق نقاط صافي": "No towers \u00b7 pure points race", "أبراج ذهبية على السور: قفلها ×٢ وتصير حارسها": "Gold towers on the wall: close one for \u00d72 and become its guard", "كل معين لاصق ببرجك يُقفل بعدها يعطيك +١": "Every rhombus next to your tower closed later gives you +1", "ترسم كل الأضلاع ومنها الحدود": "Draw every edge, borders included", "السور مرسوم من البداية": "Walls drawn from the start", "الأبراج: في الحصن، من يقفل البرج الذهبي يأخذه ×٢ ويصير حارسه، وكل معين لاصق به يُقفل بعدها يعطي الحارس +١.": "Towers: in Fortress, closing a gold tower scores \u00d72 and makes you its guard; every adjacent rhombus closed later gives the guard +1.", "غرفك": "Your rooms", "انضم لغرفة": "Join a room", "دخول": "Enter", "＋ أضف صديقًا": "\uff0b Add a friend", "إزالة": "Remove", "قبل {0} د": "{0} min ago", "قبل {0} س": "{0} h ago", "لا توجد غرف حالية · انضم لغرفة أو أنشئ واحدة": "No current rooms \u00b7 join one or create one", "تم إنشاء الخريطة": "Map created", "الخطوط": "Lines", "الحركات": "Moves", "مكعبات ممكنة": "Possible cubes", "زهور ممكنة": "Possible flowers", "أعلى نقاط ممكنة": "Max possible points", "المدة": "Duration", "تم": "Done", "معينات": "Rhombi", "يوجد": "On", "لا يوجد": "Off", "عناصر الدعم: {0}": "Support items: {0}", "ألوان الفريقين": "Team colors", "فريقك": "Your team", "الفريق الخصم": "Rival team", "الخصم": "Rival", "اختر الفريق ثم لونه.": "Pick a team, then its color.", "هذا اللون للفريق الآخر": "That color belongs to the other team", "فريق {0}": "Team {0}", "استوديو الخرائط": "Map Studio", "خرائطك المحفوظة على جهازك · المس الخريطة لتعديلها": "Your maps saved on this device \u00b7 tap one to edit", "خريطة جديدة": "New map", "تعديل": "Edit", "مشاركة": "Share", "حذف «{0}»؟": "Delete \u201c{0}\u201d?", "ستُحذف الخريطة نهائيًا من جهازك ولا يمكن استرجاعها.": "The map will be permanently deleted from this device.", "حُذفت الخريطة": "Map deleted", "لا توجد خرائط بعد · ابدأ بخريطة جديدة": "No maps yet \u00b7 start a new one", "احذف": "Delete", "إلغاء": "Cancel", "{0} / {1} حركة": "{0} / {1} moves", "غير متصل": "not connected", "الحد الأقصى {0} حركة تقريبًا": "Max about {0} moves", "إصبع واحد يرسم ويمسح · إصبعين للتكبير والتحريك · بالفأرة: العجلة للتكبير والزر الأيمن للتحريك": "One finger draws/erases \u00b7 two fingers zoom & pan \u00b7 mouse: wheel zooms, right-drag pans", "تكبير": "Zoom in", "تصغير": "Zoom out", "ملاءمة": "Fit", "هيمنة الشبكة": "Grid Dominion", "خطر!": "DANGER!", "انكسر الدرع": "Shield broken", "بوت": "Bot", "لاعب {0}": "Player {0}", "أنت": "You", "بوت {0}": "Bot {0}", "{0} متجمد ويفوته الدور": "{0} is frozen and skips the turn", "دور {0}": "{0}'s turn", "دورك": "Your turn", "سلسلة ثلاثة +{0}": "Chain of three +{0}", "سلسلة خمسة +{0}": "Chain of five +{0}", "{0} أخذ {1}": "{0} got {1}", "خانات {0} ممتلئة": "{0}'s slots are full", "فخ!": "TRAP!", "دور الجميع {0} ثوانٍ لجولة، إلا {1}": "Everyone gets {0}s for a round, except {1}", "+{0} نقاط": "+{0} points", "مضاعف مجاني": "Free double", "سلاحان هدية": "Two free weapons", "هدية الحظ!": "Lucky gift!", "درع {0} صدّ الخطف": "{0}'s shield blocked the takeover", "{0} خطف معينًا من {1}": "{0} took a rhombus from {1}", "اختر لاعبًا لتجمّده": "Pick a player to freeze", "لديك درع فعّال": "You already have an active shield", "اختر معينًا تحميه": "Pick a rhombus to protect", "لا يوجد معين تخطفه": "No rhombus to take", "اختر معينًا من خصم متقدم": "Pick a rhombus of a leading opponent", "{0} جمّد {1}": "{0} froze {1}", "{0}: مكافأة +{1}": "{0}: bonus +{1}", "مبروك {0}": "Congrats {0}", "مبروك! فزت": "You win!", "يلعب": "playing", "متجمد": "frozen", "{0} معين": "{0} rhombi", "{0} معين باقٍ": "{0} rhombi left", "سلسلة ×{0}": "Chain ×{0}", "المنطقة الخطرة": "Danger zone", "فخ فعّال": "Trap active", "الجولة {0}": "Round {0}", "{0} دور": "{0} turns", "دور واحد": "1 turn", "حتى الخطر": "until danger", "هذا الدور": "this turn", "خانة فارغة": "Empty slot", "اختر معينًا فارغًا ليس فيه أكثر من ضلع": "Pick an empty rhombus with at most one side", "اختر معينًا ملوّنًا من خصم متقدم": "Pick a colored rhombus of a leading opponent", "انتهى الوقت · حركة تلقائية": "Time's up · auto move", "حذف": "Delete", "{0} معين · ≈{1} د": "{0} rhombi · ≈{1} min", "ارسم ملعبًا": "Draw a board", "أنت + حاسوب ضد حاسوبين": "You + bot vs two bots", "أنت وصديقك ضد حاسوبين": "You and a friend vs two bots", "أنت ضد صديقك، ولكل منكما زميل حاسوب": "You vs a friend, each with a bot teammate", "٤ لاعبين على جهاز واحد": "4 players on one device", "الدور {0} ثانية": "{0}s per turn", "ألوان اللاعبين": "Player colors", "لونك": "Your color", "متاح": "free", "اختر اللاعب ثم لونه. اللون المحجوز لا يأخذه غيره.": "Pick a player, then a color. A taken color can't be reused.", "اللون الذي تختاره يظهر لك في كل المباراة.": "Your color is used for the whole match.", "هذا اللون محجوز للاعب {0}": "This color belongs to player {0}", "منطقة موحدة": "Merged area", "هالة ناعمة": "Soft glow", "جزيرة": "Island", "مقطوع": "Cut", "نقاط عائمة": "Floating dots", "شفق": "Aurora", "مسح ضوئي": "Scan", "سداسيات صاعدة": "Rising hexes", "ساكنة": "Still", "متوقف": "Off", "مفعّل": "On", "مفعّلة": "On", "متوقفة": "Off", "يسار الإصبع (اليد اليمنى)": "Left of finger (right hand)", "يمين الإصبع (اليد اليسرى)": "Right of finger (left hand)", "غير متصل": "not connected", "المدة التقريبية ≈{0} د": "Approx. ≈{0} min", "ارسم ١٢ معينًا على الأقل": "Draw at least 12 rhombi", "الحد الأعلى ١٢٠ معينًا": "Maximum is 120 rhombi", "الخريطة يجب أن تكون قطعة واحدة متصلة": "The map must be one connected piece", "خريطتي": "My map", "حُفظت الخريطة على جهازك": "Map saved on this device", "نُسخ الرابط": "Link copied", "انسخ الرابط": "Copy the link", "ملعب صديق": "Friend's board", "وصلك ملعب: {0}": "Board received: {0}", "لاعب": "Player", "تعذر الاتصال بالخادم": "Couldn't reach the server", "ادعُ": "Invite", "أضف صديقك بكوده، وتظهر لك حالته وتقدر تدعوه لغرفتك.": "Add a friend by code to see when they're online and invite them to your room.", "أُرسلت الدعوة": "Invite sent", "{0} يدعوك لغرفة {1}": "{0} invites you to room {1}", "الكود غير صحيح": "Invalid code", "هذا كودك أنت": "That's your own code", "أضفني في هيمنة الشبكة": "Add me on Grid Dominion", "الخادم لم يُفعّل بعد: الغرف تعمل الآن بين نوافذ نفس الجهاز فقط.": "Server not enabled yet: rooms currently work only between tabs on this device.", "اكتب كود الغرفة": "Enter the room code", "{0} خرج، والحاسوب يكمل عنه": "{0} left; a bot continues for them", "المضيف": "host", "جاهز": "Ready", "ينتظر": "waiting", "ملعب مخصص": "Custom board", "الملعب: {0} · {1} معين · المستوى {2}": "Board: {0} · {1} rhombi · Level {2}", "وضع الجهاز الواحد": "same-device mode", "إلغاء الجاهزية": "Not ready", "هذا اللون محجوز": "That color is taken", "تعال العب معي هيمنة الشبكة": "Come play Grid Dominion with me", "انطلق!": "GO!", "أُضيف صديق جديد": "New friend added", "لا يوجد إيقاف في اللعب عبر الإنترنت": "No pause in online play", "كهرماني": "Amber", "برتقالي": "Orange", "مرجاني": "Coral", "وردي": "Pink", "بنفسجي": "Violet", "سماوي": "Sky", "نعناعي": "Mint", "ليموني": "Lime", "سهل جدًا": "Very easy", "سهل": "Easy", "وسط": "Medium", "صعب": "Hard", "خبير": "Expert", "مضاعف": "Double", "وقت إضافي": "Extra time", "درع": "Shield", "تجميد": "Freeze", "خطف": "Takeover", "كاشف": "Reveal", "هدية الحظ": "Lucky gift", "فريق المرجان": "Team Coral", "فريق السماء": "Team Sky", "سداسي": "Hexagon", "قلب": "Heart", "وجه قطة": "Cat face", "الرقم ٧": "Number 7", "حرف ل": "Letter L", "حلقة": "Ring", "نجمة": "Star", "حاسوب ١": "Bot 1", "زميلك (حاسوب)": "Teammate (bot)", "حاسوب ٢": "Bot 2", "صديقك": "Your friend", "لاعب ١": "Player 1", "لاعب ٢": "Player 2", "زميل ١ (حاسوب)": "Teammate 1 (bot)", "زميل ٢ (حاسوب)": "Teammate 2 (bot)", "لاعب ٣": "Player 3", "لاعب ٤": "Player 4", "فرصة!": "Chance!", "النتيجة": "Results", "جولة ثانية": "Play again", "المس الشاشة للبدء": "Tap to start", "طريقة اللعب": "How to play", "ضد الحاسوب": "Vs computer", "بدون إنترنت · خمسة مستويات": "Offline · five levels", "لعب محلي": "Local play", "لاعبان أو أكثر على جهاز واحد": "Two or more players, one device", "عبر الإنترنت": "Online", "كل لاعب بجواله · غرف وأصدقاء": "Each on their own phone · rooms & friends", "فريقان ٢ ضد ٢": "Teams 2 vs 2", "مع الحاسوب أو على جهاز واحد": "With bots or on one device", "مصمم الخرائط": "Map Designer", "صمّم خريطتك واحفظها": "Design your map and save it", "الأساسيات": "Basics", "ارسم خطًا على أي حافة فارغة في دورك.": "On your turn, draw a line on any empty edge.", "من يرسم الضلع الرابع لمعين يمتلكه ويحصل على دور إضافي.": "Whoever draws a rhombus's fourth side owns it and plays again.", "أغلق المعين الذي يحمل سلاحًا لتحصل عليه، واستخدمه متى شئت.": "Close a rhombus holding a weapon to collect it, then use it any time.", "حين يتبقى ربع الملعب تبدأ المنطقة الخطرة ويقصر وقت الدور.": "When a quarter of the board is left, the danger zone starts and turns get shorter.", "إذا انتهى وقتك رُسم خط عشوائي في أسوأ موضع لك.": "If your time runs out, a line is drawn in your worst spot.", "النقاط": "Points", "المعين": "Rhombus", "١": "1", "المكعب: ثلاثة معينات متجاورة": "Cube: three adjoining rhombi", "+٥": "+5", "الزهرة: ستة معينات حول نقطة": "Flower: six rhombi around a point", "+١٢": "+12", "سلسلة ثلاثة معينات متتالية": "Chain of three rhombi in a row", "+١": "+1", "سلسلة خمسة معينات متتالية": "Chain of five rhombi in a row", "+٣": "+3", "المضاعف يضاعف كل النقاط ومنها مكافآت الأشكال.": "Double doubles every point, shape bonuses included.", "الأسلحة": "Weapons", "مضاعف: نقاطك ×٢": "Double: your points ×2", "دوران": "2 turns", "وقت إضافي: +٤ ثوانٍ": "Extra time: +4s", "٣ أدوار": "3 turns", "تجميد: يفقد لاعب دوره التالي": "Freeze: a player loses their next turn", "دور": "1 turn", "درع: يحمي معينًا من خصومك": "Shield: protects a rhombus from rivals", "فخ: يقصر وقت البقية": "Trap: shortens everyone else's time", "جولة": "1 round", "خطف: تأخذ معينًا من خصم متقدم": "Takeover: grab a rhombus from a leading rival", "فوري": "instant", "كاشف: يلوّن الخطوط الآمنة والخطرة": "Reveal: colors safe and risky lines", "هدية الحظ الذهبية: مكافأة مفاجئة": "Golden lucky gift: a surprise reward", "مرة واحدة": "once", "لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل.": "You have four slots. Weapons stay on the board for 2–6 turns, then move.", "الوقت والمستوى": "Time & level", "سهل جدًا · ١٥ ث · خطر ٩ ث": "Very easy · 15s · danger 9s", "أخطاء ٥٥٪": "mistakes 55%", "سهل · ١٢ ث · خطر ٨ ث": "Easy · 12s · danger 8s", "٣٠٪": "30%", "متوسط · ١٠ ث · خطر ٦ ث": "Medium · 10s · danger 6s", "١٠٪": "10%", "صعب · ٨ ث · خطر ٥ ث": "Hard · 8s · danger 5s", "٣٪": "3%", "خبير · ٧ ث · خطر ٤ ث": "Expert · 7s · danger 4s", "٠٪": "0%", "إعداد المباراة": "Match setup", "تشكيلة الفريقين": "Team lineup", "عدد اللاعبين": "Players", "عدد البوتات": "Bots", "الملعب": "Board", "المستوى": "Level", "ابدأ": "Start", "بالجوال: ضع إصبعك واسحبه حتى تختار الحافة، ثم ارفعه ليُرسم الخط. وبإصبعين تكبّر وتحرّك. بالحاسوب: انقر الحافة، واسحب بالفأرة للتحريك، والعجلة للتكبير.": "Phone: hold and slide your finger to an edge, lift to draw. Two fingers zoom and pan. Computer: click an edge, drag to pan, wheel to zoom.", "الإعدادات": "Settings", "شكل المعينات": "Tile style", "حركة الخلفية": "Background", "اللغة": "Language", "وضع عمى الألوان": "Colorblind mode", "المكبّر": "Magnifier", "الصوت": "Sound", "الموسيقى": "Music", "تم": "Done", "إنهاء المباراة": "End match", "الموسيقى: Eric Matyas (soundimage.org)، وUnder The Sun من Keys of Moon (CC BY 4.0). المؤثرات من Mixkit.": "Music: Eric Matyas (soundimage.org) and Under The Sun by Keys of Moon (CC BY 4.0). SFX from Mixkit.", "متوقف مؤقتًا": "Paused", "الوقت متوقف حتى تعود.": "Time is stopped until you return.", "أكمل": "Resume", "اعرض الملعب": "View board", "القائمة": "Menu", "مسح": "Clear", "المس المعينات أو اسحب إصبعك لترسم شكل ملعبك": "Tap rhombi or drag your finger to draw your board", "رابط دعوة": "Invite link", "حفظ": "Save", "العب": "Play", "اسمك": "Your name", "كودك": "Your code", "مشاركة": "Share", "أنشئ غرفة": "Create room", "انضم": "Join", "الأصدقاء": "Friends", "أضف": "Add", "الغرفة": "Room", "مشاركة الرابط": "Share link", "بوتات إضافية": "Extra bots", "اختر لونك": "Pick your color", "خروج من الغرفة": "Leave room", "لاحقًا": "Later", "إيقاف مؤقت": "Pause", "الخريطة الصغيرة": "Minimap", "إغلاق": "Close", "رجوع": "Back", "اسم الخريطة": "Map name", "اكتب اسمك": "Type your name", "كود الغرفة": "Room code", "توفير البطارية": "Battery saver", "المرحلة": "Stage", "الأسوار": "Walls", "ملاعب بأشكال محاطة بسور · مراحل": "Shaped arenas inside a wall · stages", "لديك ثلاثة دروع فعّالة": "You already have three active shields", "اختر معينًا فارغًا بلا درع": "Pick an empty rhombus without a shield", "درع {0} أخذ المعين": "{0}'s shield claimed the rhombus", "درع: من يقفل المعين المحمي يذهب لصاحب الدرع، ولا يُخطف": "Shield: whoever closes the protected rhombus, it goes to the shield owner; it can't be taken", "حتى ٣": "up to 3", "{0}: {1} أسلحة لم تُستخدم +{2}": "{0}: {1} unused weapons +{2}", "لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل. كل سلاح لم تستخدمه حتى النهاية يعطيك +٢.": "You have four slots. Weapons stay on the board for 2–6 turns, then move. Every weapon left unused at the end gives +2.", "ملاعب بأشكال ومراحل": "Shaped arenas, stages", "على جهاز واحد": "On one device", "غرف وأصدقاء": "Rooms & friends", "مع صديق أو الحاسوب": "With a friend or bots", "عاد الاتصال": "Reconnected", "انقطع الاتصال… نحاول إعادة الاتصال": "Connection lost… reconnecting", "{0} انقطع، والحاسوب يلعب عنه": "{0} dropped; a bot plays for them", "{0} رجع للعب": "{0} is back", "مكعب": "Cube", "زهرة": "Flower", "متوقف ": "Paused", "بانتظار اتصال {0}… {1}": "Waiting for {0} to reconnect… {1}", "{0} ث": "{0}s", "خريطة من تصميمك · بسور": "Your own map \u00b7 walled", "{0} حركة": "{0} moves", "{0} د": "{0} min", "فردي": "Solo", "فرق ٢ ضد ٢": "Teams 2 vs 2", "بدون أسلحة": "No weapons", "كل لاعب لنفسه": "Free for all", "{0} لاعبين": "{0} players", "{0} ث للدور": "{0}s per turn", "بالأسلحة": "Weapons on", "≈{0} د": "≈{0} min", "بانتظار لاعب…": "Waiting for a player…", "يختار…": "choosing…", "تبدأ المباراة خلال {0} ث": "Match starts in {0}s", "انقطع اتصال {0}… بانتظاره": "{0} disconnected… waiting", "{0} خسر بسبب الانقطاع": "{0} lost by disconnection", "تخطّي دور {0}": "Skipping {0}'s turn", "الكلاسيك": "Classic", "ترسم كل الأضلاع، ومنها الحدود": "Draw every edge, borders included", "الحصن": "Fortress", "السور مرسوم من البداية · مباراة أسرع": "Walls drawn from the start · quicker match", "١٠": "10", "فردي أو فرق ٢ ضد ٢ · بدون إنترنت": "Solo or teams 2 vs 2 · offline", "عدد الخصوم (حاسوب)": "Opponents (computer)", "ذكاء الحاسوب": "Computer skill", "وقت الدور": "Turn time", "إعداد الغرفة": "Room setup", "أنشئ الغرفة": "Create room", "نسخ الرابط": "Copy link", "ابدأ الآن": "Start now", "هيمنة الشبكة · Grid Dominion": "Grid Dominion", "تطوير": "Developed by", "© 2026 MD Systems · جميع الحقوق محفوظة": "© 2026 MD Systems · All rights reserved", "مع المفاجآت": "With surprises", "بدون مفاجآت": "No surprises", "اللعب مستمر في الأونلاين.": "Online play keeps going.", "المؤثرات {0}٪ · الموسيقى {1}٪": "Effects {0}% · Music {1}%", "عناصر الدعم": "Support items", "الشاشة": "Display", "التحكم": "Controls", "الوصول": "Access", "ملء الشاشة": "Fullscreen", "المؤثرات": "Effects", "▶ متابعة": "▶ Resume", "الشاشة · التحكم · اللغة": "Display · Controls · Language", "القوانين والنقاط": "Rules & points", "الرجوع للقائمة": "Back to menu", "اختر اللعبة": "Choose a game", "العب الآن": "Play now", "ضد الحاسوب · فردي أو فرق": "Vs computer · solo or teams", "القوانين": "Rules", "جاري التحميل… {0}٪": "Loading… {0}%", "لحظة…": "One moment…", "{0} فاز!": "{0} wins!", "فزت!": "You win!", "انقطع": "disconnected", "مكعبات ×{0}": "Cubes ×{0}", "زهور ×{0}": "Flowers ×{0}", "أطول سلسلة {0}": "Longest chain {0}", "أقفل ستة معينات حول نقطة واحدة لتصنع زهرة: +١٢.": "Close six rhombi around one point for a flower: +12.", "ثلاثة معينات متجاورة تصنع مكعبًا: +٥.": "Three adjoining rhombi make a cube: +5.", "لا ترسم الضلع الثالث لمعين؛ ستهدي خصمك نقطة.": "Don't draw a rhombus's third side; you'd gift a point.", "الدرع يجعل المعين لك مهما أقفله غيرك.": "A shield keeps the rhombus yours whoever closes it.", "كل عنصر دعم لم تستخدمه يمنحك +٢ في النهاية.": "Every unused support item gives +2 at the end.", "الكاشف يلوّن الخطوط الآمنة والخطرة في دورك.": "Reveal colors safe and risky lines on your turn."};
+const EN={"تبدأ المباراة لما يكتمل {0} لاعبين · بانتظار {1}": "The match starts when {0} players are in · waiting for {1}", "الفرق تحتاج ٤ لاعبين · بانتظار {0}": "Teams need 4 players \u00b7 waiting for {0}", "لون فريقك": "Your team color", "قائد الفريق يختار اللون": "The team leader picks the color", "العودة للغرفة": "Back to room", "خروج من الغرفة": "Leave room", "مؤثرات {0}٪ · موسيقى {1}٪": "SFX {0}% \u00b7 Music {1}%", "{0} يحرس برجًا": "{0} now guards a tower", "+١ للحارس {0}": "+1 to guard {0}", "بدون أبراج · سباق نقاط صافي": "No towers \u00b7 pure points race", "أبراج ذهبية على السور: قفلها ×٢ وتصير حارسها": "Gold towers on the wall: close one for \u00d72 and become its guard", "كل معين لاصق ببرجك يُقفل بعدها يعطيك +١": "Every rhombus next to your tower closed later gives you +1", "ترسم كل الأضلاع ومنها الحدود": "Draw every edge, borders included", "السور مرسوم من البداية": "Walls drawn from the start", "الأبراج: في الحصن، من يقفل البرج الذهبي يأخذه ×٢ ويصير حارسه، وكل معين لاصق به يُقفل بعدها يعطي الحارس +١.": "Towers: in Fortress, closing a gold tower scores \u00d72 and makes you its guard; every adjacent rhombus closed later gives the guard +1.", "غرفك": "Your rooms", "انضم لغرفة": "Join a room", "دخول": "Enter", "＋ أضف صديقًا": "\uff0b Add a friend", "إزالة": "Remove", "قبل {0} د": "{0} min ago", "قبل {0} س": "{0} h ago", "لا توجد غرف حالية · انضم لغرفة أو أنشئ واحدة": "No current rooms \u00b7 join one or create one", "تم إنشاء الخريطة": "Map created", "الخطوط": "Lines", "الحركات": "Moves", "مكعبات ممكنة": "Possible cubes", "زهور ممكنة": "Possible flowers", "أعلى نقاط ممكنة": "Max possible points", "المدة": "Duration", "تم": "Done", "معينات": "Rhombi", "يوجد": "On", "لا يوجد": "Off", "عناصر الدعم: {0}": "Support items: {0}", "ألوان الفريقين": "Team colors", "فريقك": "Your team", "الفريق الخصم": "Rival team", "الخصم": "Rival", "اختر الفريق ثم لونه.": "Pick a team, then its color.", "هذا اللون للفريق الآخر": "That color belongs to the other team", "فريق {0}": "Team {0}", "استوديو الخرائط": "Map Studio", "خرائطك المحفوظة على جهازك · المس الخريطة لتعديلها": "Your maps saved on this device \u00b7 tap one to edit", "خريطة جديدة": "New map", "تعديل": "Edit", "مشاركة": "Share", "حذف «{0}»؟": "Delete \u201c{0}\u201d?", "ستُحذف الخريطة نهائيًا من جهازك ولا يمكن استرجاعها.": "The map will be permanently deleted from this device.", "حُذفت الخريطة": "Map deleted", "لا توجد خرائط بعد · ابدأ بخريطة جديدة": "No maps yet \u00b7 start a new one", "احذف": "Delete", "إلغاء": "Cancel", "{0} / {1} حركة": "{0} / {1} moves", "غير متصل": "not connected", "الحد الأقصى {0} حركة تقريبًا": "Max about {0} moves", "إصبع واحد يرسم ويمسح · إصبعين للتكبير والتحريك · بالفأرة: العجلة للتكبير والزر الأيمن للتحريك": "One finger draws/erases \u00b7 two fingers zoom & pan \u00b7 mouse: wheel zooms, right-drag pans", "تكبير": "Zoom in", "تصغير": "Zoom out", "ملاءمة": "Fit", "هيمنة الشبكة": "Grid Dominion", "خطر!": "DANGER!", "انكسر الدرع": "Shield broken", "بوت": "Bot", "لاعب {0}": "Player {0}", "أنت": "You", "بوت {0}": "Bot {0}", "{0} متجمد ويفوته الدور": "{0} is frozen and skips the turn", "دور {0}": "{0}'s turn", "دورك": "Your turn", "سلسلة ثلاثة +{0}": "Chain of three +{0}", "سلسلة خمسة +{0}": "Chain of five +{0}", "{0} أخذ {1}": "{0} got {1}", "خانات {0} ممتلئة": "{0}'s slots are full", "فخ!": "TRAP!", "دور الجميع {0} ثوانٍ لجولة، إلا {1}": "Everyone gets {0}s for a round, except {1}", "+{0} نقاط": "+{0} points", "مضاعف مجاني": "Free double", "سلاحان هدية": "Two free weapons", "هدية الحظ!": "Lucky gift!", "درع {0} صدّ الخطف": "{0}'s shield blocked the takeover", "{0} خطف معينًا من {1}": "{0} took a rhombus from {1}", "اختر لاعبًا لتجمّده": "Pick a player to freeze", "لديك درع فعّال": "You already have an active shield", "اختر معينًا تحميه": "Pick a rhombus to protect", "لا يوجد معين تخطفه": "No rhombus to take", "اختر معينًا من خصم متقدم": "Pick a rhombus of a leading opponent", "{0} جمّد {1}": "{0} froze {1}", "{0}: مكافأة +{1}": "{0}: bonus +{1}", "مبروك {0}": "Congrats {0}", "مبروك! فزت": "You win!", "يلعب": "playing", "متجمد": "frozen", "{0} معين": "{0} rhombi", "{0} معين باقٍ": "{0} rhombi left", "سلسلة ×{0}": "Chain ×{0}", "المنطقة الخطرة": "Danger zone", "فخ فعّال": "Trap active", "الجولة {0}": "Round {0}", "{0} دور": "{0} turns", "دور واحد": "1 turn", "حتى الخطر": "until danger", "هذا الدور": "this turn", "خانة فارغة": "Empty slot", "اختر معينًا فارغًا ليس فيه أكثر من ضلع": "Pick an empty rhombus with at most one side", "اختر معينًا ملوّنًا من خصم متقدم": "Pick a colored rhombus of a leading opponent", "انتهى الوقت · حركة تلقائية": "Time's up · auto move", "حذف": "Delete", "{0} معين · ≈{1} د": "{0} rhombi · ≈{1} min", "ارسم ملعبًا": "Draw a board", "أنت + حاسوب ضد حاسوبين": "You + bot vs two bots", "أنت وصديقك ضد حاسوبين": "You and a friend vs two bots", "أنت ضد صديقك، ولكل منكما زميل حاسوب": "You vs a friend, each with a bot teammate", "٤ لاعبين على جهاز واحد": "4 players on one device", "الدور {0} ثانية": "{0}s per turn", "ألوان اللاعبين": "Player colors", "لونك": "Your color", "متاح": "free", "اختر اللاعب ثم لونه. اللون المحجوز لا يأخذه غيره.": "Pick a player, then a color. A taken color can't be reused.", "اللون الذي تختاره يظهر لك في كل المباراة.": "Your color is used for the whole match.", "هذا اللون محجوز للاعب {0}": "This color belongs to player {0}", "منطقة موحدة": "Merged area", "هالة ناعمة": "Soft glow", "جزيرة": "Island", "مقطوع": "Cut", "نقاط عائمة": "Floating dots", "شفق": "Aurora", "مسح ضوئي": "Scan", "سداسيات صاعدة": "Rising hexes", "ساكنة": "Still", "متوقف": "Off", "مفعّل": "On", "مفعّلة": "On", "متوقفة": "Off", "يسار الإصبع (اليد اليمنى)": "Left of finger (right hand)", "يمين الإصبع (اليد اليسرى)": "Right of finger (left hand)", "غير متصل": "not connected", "المدة التقريبية ≈{0} د": "Approx. ≈{0} min", "ارسم ١٢ معينًا على الأقل": "Draw at least 12 rhombi", "الحد الأعلى ١٢٠ معينًا": "Maximum is 120 rhombi", "الخريطة يجب أن تكون قطعة واحدة متصلة": "The map must be one connected piece", "خريطتي": "My map", "حُفظت الخريطة على جهازك": "Map saved on this device", "نُسخ الرابط": "Link copied", "انسخ الرابط": "Copy the link", "ملعب صديق": "Friend's board", "وصلك ملعب: {0}": "Board received: {0}", "لاعب": "Player", "تعذر الاتصال بالخادم": "Couldn't reach the server", "ادعُ": "Invite", "أضف صديقك بكوده، وتظهر لك حالته وتقدر تدعوه لغرفتك.": "Add a friend by code to see when they're online and invite them to your room.", "أُرسلت الدعوة": "Invite sent", "{0} يدعوك لغرفة {1}": "{0} invites you to room {1}", "الكود غير صحيح": "Invalid code", "هذا كودك أنت": "That's your own code", "أضفني في هيمنة الشبكة": "Add me on Grid Dominion", "الخادم لم يُفعّل بعد: الغرف تعمل الآن بين نوافذ نفس الجهاز فقط.": "Server not enabled yet: rooms currently work only between tabs on this device.", "اكتب كود الغرفة": "Enter the room code", "{0} خرج، والحاسوب يكمل عنه": "{0} left; a bot continues for them", "المضيف": "host", "جاهز": "Ready", "ينتظر": "waiting", "ملعب مخصص": "Custom board", "الملعب: {0} · {1} معين · المستوى {2}": "Board: {0} · {1} rhombi · Level {2}", "وضع الجهاز الواحد": "same-device mode", "إلغاء الجاهزية": "Not ready", "هذا اللون محجوز": "That color is taken", "تعال العب معي هيمنة الشبكة": "Come play Grid Dominion with me", "انطلق!": "GO!", "أُضيف صديق جديد": "New friend added", "لا يوجد إيقاف في اللعب عبر الإنترنت": "No pause in online play", "كهرماني": "Amber", "برتقالي": "Orange", "مرجاني": "Coral", "وردي": "Pink", "بنفسجي": "Violet", "سماوي": "Sky", "نعناعي": "Mint", "ليموني": "Lime", "سهل جدًا": "Very easy", "سهل": "Easy", "وسط": "Medium", "صعب": "Hard", "خبير": "Expert", "مضاعف": "Double", "وقت إضافي": "Extra time", "درع": "Shield", "تجميد": "Freeze", "خطف": "Takeover", "كاشف": "Reveal", "هدية الحظ": "Lucky gift", "فريق المرجان": "Team Coral", "فريق السماء": "Team Sky", "سداسي": "Hexagon", "قلب": "Heart", "وجه قطة": "Cat face", "الرقم ٧": "Number 7", "حرف ل": "Letter L", "حلقة": "Ring", "نجمة": "Star", "حاسوب ١": "Bot 1", "زميلك (حاسوب)": "Teammate (bot)", "حاسوب ٢": "Bot 2", "صديقك": "Your friend", "لاعب ١": "Player 1", "لاعب ٢": "Player 2", "زميل ١ (حاسوب)": "Teammate 1 (bot)", "زميل ٢ (حاسوب)": "Teammate 2 (bot)", "لاعب ٣": "Player 3", "لاعب ٤": "Player 4", "فرصة!": "Chance!", "النتيجة": "Results", "جولة ثانية": "Play again", "المس الشاشة للبدء": "Tap to start", "طريقة اللعب": "How to play", "ضد الحاسوب": "Vs computer", "بدون إنترنت · خمسة مستويات": "Offline · five levels", "لعب محلي": "Local play", "لاعبان أو أكثر على جهاز واحد": "Two or more players, one device", "عبر الإنترنت": "Online", "كل لاعب بجواله · غرف وأصدقاء": "Each on their own phone · rooms & friends", "فريقان ٢ ضد ٢": "Teams 2 vs 2", "مع الحاسوب أو على جهاز واحد": "With bots or on one device", "مصمم الخرائط": "Map Designer", "صمّم خريطتك واحفظها": "Design your map and save it", "الأساسيات": "Basics", "ارسم خطًا على أي حافة فارغة في دورك.": "On your turn, draw a line on any empty edge.", "من يرسم الضلع الرابع لمعين يمتلكه ويحصل على دور إضافي.": "Whoever draws a rhombus's fourth side owns it and plays again.", "أغلق المعين الذي يحمل سلاحًا لتحصل عليه، واستخدمه متى شئت.": "Close a rhombus holding a weapon to collect it, then use it any time.", "حين يتبقى ربع الملعب تبدأ المنطقة الخطرة ويقصر وقت الدور.": "When a quarter of the board is left, the danger zone starts and turns get shorter.", "إذا انتهى وقتك رُسم خط عشوائي في أسوأ موضع لك.": "If your time runs out, a line is drawn in your worst spot.", "النقاط": "Points", "المعين": "Rhombus", "١": "1", "المكعب: ثلاثة معينات متجاورة": "Cube: three adjoining rhombi", "+٥": "+5", "الزهرة: ستة معينات حول نقطة": "Flower: six rhombi around a point", "+١٢": "+12", "سلسلة ثلاثة معينات متتالية": "Chain of three rhombi in a row", "+١": "+1", "سلسلة خمسة معينات متتالية": "Chain of five rhombi in a row", "+٣": "+3", "المضاعف يضاعف كل النقاط ومنها مكافآت الأشكال.": "Double doubles every point, shape bonuses included.", "الأسلحة": "Weapons", "مضاعف: نقاطك ×٢": "Double: your points ×2", "دوران": "2 turns", "وقت إضافي: +٤ ثوانٍ": "Extra time: +4s", "٣ أدوار": "3 turns", "تجميد: يفقد لاعب دوره التالي": "Freeze: a player loses their next turn", "دور": "1 turn", "درع: يحمي معينًا من خصومك": "Shield: protects a rhombus from rivals", "فخ: يقصر وقت البقية": "Trap: shortens everyone else's time", "جولة": "1 round", "خطف: تأخذ معينًا من خصم متقدم": "Takeover: grab a rhombus from a leading rival", "فوري": "instant", "كاشف: يلوّن الخطوط الآمنة والخطرة": "Reveal: colors safe and risky lines", "هدية الحظ الذهبية: مكافأة مفاجئة": "Golden lucky gift: a surprise reward", "مرة واحدة": "once", "لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل.": "You have four slots. Weapons stay on the board for 2–6 turns, then move.", "الوقت والمستوى": "Time & level", "سهل جدًا · ١٥ ث · خطر ٩ ث": "Very easy · 15s · danger 9s", "أخطاء ٥٥٪": "mistakes 55%", "سهل · ١٢ ث · خطر ٨ ث": "Easy · 12s · danger 8s", "٣٠٪": "30%", "متوسط · ١٠ ث · خطر ٦ ث": "Medium · 10s · danger 6s", "١٠٪": "10%", "صعب · ٨ ث · خطر ٥ ث": "Hard · 8s · danger 5s", "٣٪": "3%", "خبير · ٧ ث · خطر ٤ ث": "Expert · 7s · danger 4s", "٠٪": "0%", "إعداد المباراة": "Match setup", "تشكيلة الفريقين": "Team lineup", "عدد اللاعبين": "Players", "عدد البوتات": "Bots", "الملعب": "Board", "المستوى": "Level", "ابدأ": "Start", "بالجوال: ضع إصبعك واسحبه حتى تختار الحافة، ثم ارفعه ليُرسم الخط. وبإصبعين تكبّر وتحرّك. بالحاسوب: انقر الحافة، واسحب بالفأرة للتحريك، والعجلة للتكبير.": "Phone: hold and slide your finger to an edge, lift to draw. Two fingers zoom and pan. Computer: click an edge, drag to pan, wheel to zoom.", "الإعدادات": "Settings", "شكل المعينات": "Tile style", "حركة الخلفية": "Background", "اللغة": "Language", "وضع عمى الألوان": "Colorblind mode", "المكبّر": "Magnifier", "الصوت": "Sound", "الموسيقى": "Music", "تم": "Done", "إنهاء المباراة": "End match", "الموسيقى: Eric Matyas (soundimage.org)، وUnder The Sun من Keys of Moon (CC BY 4.0). المؤثرات من Mixkit.": "Music: Eric Matyas (soundimage.org) and Under The Sun by Keys of Moon (CC BY 4.0). SFX from Mixkit.", "متوقف مؤقتًا": "Paused", "الوقت متوقف حتى تعود.": "Time is stopped until you return.", "أكمل": "Resume", "اعرض الملعب": "View board", "القائمة": "Menu", "مسح": "Clear", "المس المعينات أو اسحب إصبعك لترسم شكل ملعبك": "Tap rhombi or drag your finger to draw your board", "رابط دعوة": "Invite link", "حفظ": "Save", "العب": "Play", "اسمك": "Your name", "كودك": "Your code", "مشاركة": "Share", "أنشئ غرفة": "Create room", "انضم": "Join", "الأصدقاء": "Friends", "أضف": "Add", "الغرفة": "Room", "مشاركة الرابط": "Share link", "بوتات إضافية": "Extra bots", "اختر لونك": "Pick your color", "خروج من الغرفة": "Leave room", "لاحقًا": "Later", "إيقاف مؤقت": "Pause", "الخريطة الصغيرة": "Minimap", "إغلاق": "Close", "رجوع": "Back", "اسم الخريطة": "Map name", "اكتب اسمك": "Type your name", "كود الغرفة": "Room code", "توفير البطارية": "Battery saver", "المرحلة": "Stage", "الأسوار": "Walls", "ملاعب بأشكال محاطة بسور · مراحل": "Shaped arenas inside a wall · stages", "لديك ثلاثة دروع فعّالة": "You already have three active shields", "اختر معينًا فارغًا بلا درع": "Pick an empty rhombus without a shield", "درع {0} أخذ المعين": "{0}'s shield claimed the rhombus", "درع: من يقفل المعين المحمي يذهب لصاحب الدرع، ولا يُخطف": "Shield: whoever closes the protected rhombus, it goes to the shield owner; it can't be taken", "حتى ٣": "up to 3", "{0}: {1} أسلحة لم تُستخدم +{2}": "{0}: {1} unused weapons +{2}", "لديك أربع خانات، والأسلحة تبقى على الملعب من دورين إلى ستة ثم تنتقل. كل سلاح لم تستخدمه حتى النهاية يعطيك +٢.": "You have four slots. Weapons stay on the board for 2–6 turns, then move. Every weapon left unused at the end gives +2.", "ملاعب بأشكال ومراحل": "Shaped arenas, stages", "على جهاز واحد": "On one device", "غرف وأصدقاء": "Rooms & friends", "مع صديق أو الحاسوب": "With a friend or bots", "عاد الاتصال": "Reconnected", "انقطع الاتصال… نحاول إعادة الاتصال": "Connection lost… reconnecting", "{0} انقطع، والحاسوب يلعب عنه": "{0} dropped; a bot plays for them", "{0} رجع للعب": "{0} is back", "مكعب": "Cube", "زهرة": "Flower", "متوقف ": "Paused", "بانتظار اتصال {0}… {1}": "Waiting for {0} to reconnect… {1}", "{0} ث": "{0}s", "خريطة من تصميمك · بسور": "Your own map \u00b7 walled", "{0} حركة": "{0} moves", "{0} د": "{0} min", "فردي": "Solo", "فرق ٢ ضد ٢": "Teams 2 vs 2", "بدون أسلحة": "No weapons", "كل لاعب لنفسه": "Free for all", "{0} لاعبين": "{0} players", "{0} ث للدور": "{0}s per turn", "بالأسلحة": "Weapons on", "≈{0} د": "≈{0} min", "بانتظار لاعب…": "Waiting for a player…", "يختار…": "choosing…", "تبدأ المباراة خلال {0} ث": "Match starts in {0}s", "انقطع اتصال {0}… بانتظاره": "{0} disconnected… waiting", "{0} خسر بسبب الانقطاع": "{0} lost by disconnection", "تخطّي دور {0}": "Skipping {0}'s turn", "الكلاسيك": "Classic", "ترسم كل الأضلاع، ومنها الحدود": "Draw every edge, borders included", "الحصن": "Fortress", "السور مرسوم من البداية · مباراة أسرع": "Walls drawn from the start · quicker match", "١٠": "10", "فردي أو فرق ٢ ضد ٢ · بدون إنترنت": "Solo or teams 2 vs 2 · offline", "عدد الخصوم (حاسوب)": "Opponents (computer)", "ذكاء الحاسوب": "Computer skill", "وقت الدور": "Turn time", "إعداد الغرفة": "Room setup", "أنشئ الغرفة": "Create room", "نسخ الرابط": "Copy link", "ابدأ الآن": "Start now", "هيمنة الشبكة · Grid Dominion": "Grid Dominion", "تطوير": "Developed by", "© 2026 MD Systems · جميع الحقوق محفوظة": "© 2026 MD Systems · All rights reserved", "مع المفاجآت": "With surprises", "بدون مفاجآت": "No surprises", "اللعب مستمر في الأونلاين.": "Online play keeps going.", "المؤثرات {0}٪ · الموسيقى {1}٪": "Effects {0}% · Music {1}%", "عناصر الدعم": "Support items", "الشاشة": "Display", "التحكم": "Controls", "الوصول": "Access", "ملء الشاشة": "Fullscreen", "المؤثرات": "Effects", "▶ متابعة": "▶ Resume", "الشاشة · اللغة": "Display · Language", "القوانين والنقاط": "Rules & points", "الرجوع للقائمة": "Back to menu", "اختر اللعبة": "Choose a game", "العب الآن": "Play now", "ضد الحاسوب · فردي أو فرق": "Vs computer · solo or teams", "القوانين": "Rules", "جاري التحميل… {0}٪": "Loading… {0}%", "لحظة…": "One moment…", "{0} فاز!": "{0} wins!", "فزت!": "You win!", "انقطع": "disconnected", "مكعبات ×{0}": "Cubes ×{0}", "زهور ×{0}": "Flowers ×{0}", "أطول سلسلة {0}": "Longest chain {0}", "أقفل ستة معينات حول نقطة واحدة لتصنع زهرة: +١٢.": "Close six rhombi around one point for a flower: +12.", "ثلاثة معينات متجاورة تصنع مكعبًا: +٥.": "Three adjoining rhombi make a cube: +5.", "لا ترسم الضلع الثالث لمعين؛ ستهدي خصمك نقطة.": "Don't draw a rhombus's third side; you'd gift a point.", "الدرع يجعل المعين لك مهما أقفله غيرك.": "A shield keeps the rhombus yours whoever closes it.", "كل عنصر دعم لم تستخدمه يمنحك +٢ في النهاية.": "Every unused support item gives +2 at the end.", "الكاشف يلوّن الخطوط الآمنة والخطرة في دورك.": "Reveal colors safe and risky lines on your turn."};
 if(!cfg.code){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';cfg.code='GRID-'+Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('');save()}
 const tr=(s,...a)=>{let r=cfg.lang==='en'&&EN[s]!=null?EN[s]:s;a.forEach((v,i)=>r=r.split('{'+i+'}').join(v));return r};
 const I18=[];function i18nScan(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.nodeValue.trim();if(s&&EN[s]!=null&&!(n.parentElement&&n.parentElement.closest('.notr')))I18.push([n,n.nodeValue,s,0])}
@@ -1296,12 +1321,12 @@ const IC={ed:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 function confirmBox(t,d,yes){return new Promise(res=>{$('cfmT').textContent=t;$('cfmD').textContent=d||'';$('cfmYes').textContent=yes||tr('احذف');const o=$('cfm');o.classList.add('show');gsap.fromTo(o.querySelector('.box'),{scale:.85,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(1.8)'});
   const done=v=>{o.classList.remove('show');$('cfmYes').onclick=$('cfmNo').onclick=o.onclick=null;playS('s_ui',.4);res(v)};$('cfmYes').onclick=()=>done(true);$('cfmNo').onclick=()=>done(false);o.onclick=e=>{if(e.target===o)done(false)}})}
 function openStudio(){['home','builder'].forEach(i=>$(i).classList.remove('show'));$('studio').classList.add('show');const all=myBoards();
-  $('stList').innerHTML='<button class="st new" data-new="1"><span class="pl">＋</span>'+tr('خريطة جديدة')+'</button>'+
-    all.map((b,n)=>'<div class="st" role="button" tabindex="0" data-id="'+b.id+'" style="animation-delay:'+((n+1)*60)+'ms"><span class="pv">'+boardSVG(b.keys,140)+'</span><b>'+esc(b.name)+'</b><span class="m">'+tr('{0} حركة',AR(edgeCount(b.keys,true)))+' · '+tr('{0} معين',AR(b.keys.length))+'</span><span class="acts"><button data-a="ed" aria-label="'+tr('تعديل')+'">'+IC.ed+'</button><button data-a="sh" aria-label="'+tr('مشاركة')+'">'+IC.sh+'</button><button class="del" data-a="del" aria-label="'+tr('حذف')+'">'+IC.del+'</button></span></div>').join('')+
+  $('stList').innerHTML='<button class="stc new" data-new="1"><span class="pl">＋</span>'+tr('خريطة جديدة')+'</button>'+
+    all.map((b,n)=>'<div class="stc" role="button" tabindex="0" data-id="'+b.id+'" style="animation-delay:'+((n+1)*60)+'ms"><span class="pv">'+boardSVG(b.keys,140)+'</span><b>'+esc(b.name)+'</b><span class="m">'+tr('{0} حركة',AR(edgeCount(b.keys,true)))+' · '+tr('{0} معين',AR(b.keys.length))+'</span><span class="acts"><button data-a="ed" aria-label="'+tr('تعديل')+'">'+IC.ed+'</button><button data-a="sh" aria-label="'+tr('مشاركة')+'">'+IC.sh+'</button><button class="del" data-a="del" aria-label="'+tr('حذف')+'">'+IC.del+'</button></span></div>').join('')+
     (all.length?'':'<div class="stEmpty">'+tr('لا توجد خرائط بعد · ابدأ بخريطة جديدة')+'</div>')}
 $('stBack').onclick=()=>{$('studio').classList.remove('show');$('home').classList.add('show');playS('s_ui',.5)};
 $('stList').onclick=async e=>{if(e.target.closest('[data-new]')){$('studio').classList.remove('show');openBuilder();return}
-  const c=e.target.closest('.st[data-id]');if(!c)return;const b=myBoards().find(x=>x.id===c.dataset.id);if(!b)return;const a=(e.target.closest('[data-a]')||{}).dataset;const act=a&&a.a||'ed';
+  const c=e.target.closest('.stc[data-id]');if(!c)return;const b=myBoards().find(x=>x.id===c.dataset.id);if(!b)return;const a=(e.target.closest('[data-a]')||{}).dataset;const act=a&&a.a||'ed';
   if(act==='sh'){shareLink(location.href.split('#')[0]+'#m='+encBoard(b.keys)+'&n='+encodeURIComponent(b.name),tr('هيمنة الشبكة'));return}
   if(act==='del'){playS('s_ui',.4);if(await confirmBox(tr('حذف «{0}»؟',b.name),tr('ستُحذف الخريطة نهائيًا من جهازك ولا يمكن استرجاعها.'))){saveBoards(myBoards().filter(x=>x.id!==b.id));if(cfg.shape===b.id){cfg.shape='classic';save()}gsap.to(c,{scale:.8,opacity:0,duration:.25,onComplete:openStudio});toast(tr('حُذفت الخريطة'))}return}
   $('studio').classList.remove('show');openBuilder(b)};
