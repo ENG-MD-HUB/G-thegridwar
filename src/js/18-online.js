@@ -57,11 +57,10 @@ $('onName').addEventListener('input',()=>{$('onAv').textContent=($('onName').val
 $('onBack').onclick=()=>{playS('s_ui',.5);$('online').classList.remove('show');$('home').classList.add('show')};
 const rcode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('')};
 function roomMenus(){const r=cfg.room;if(r.n!==4)r.team=false;
-  $('rsName').textContent=boardById(r.shape).name+' · '+tr('عبر الإنترنت');
-  segO($('rsN'),[[2,AR(2)],[3,AR(3)],[4,AR(4)]],r,'n',roomMenus);$('rsTeamRow').style.display='';
-  segO($('rsTeam'),[[false,tr('كل لاعب لنفسه')],[true,tr('فرق ٢ ضد ٢')]],r,'team',()=>{if(r.team)r.n=4;roomMenus()});segO($('rsT'),TS_OPTS(),r,'tsec',roomMenus);segO($('rsW'),[[true,tr('يوجد')],[false,tr('لا يوجد')]],r,'wpn')}
+  $('rsName').textContent=tr('عبر الإنترنت');renderCar($('rsCar'),r.shape,r.tsec,$('rsRules'),id=>{r.shape=id;save();roomMenus()});
+  r.pk=r.team?'t':r.n;segO($('rsN'),[[2,AR(2)],[3,AR(3)],[4,AR(4)],['t',tr('٢ ضد ٢')]],r,'pk',()=>{if(r.pk==='t'){r.n=4;r.team=true}else{r.n=+r.pk;r.team=false}delete r.pk;save();roomMenus()});segO($('rsT'),TS_OPTS(),r,'tsec',roomMenus);segO($('rsW'),[[true,tr('يوجد')],[false,tr('لا يوجد')]],r,'wpn')}
 $('onCreate').onclick=()=>{pressFX();openGType('room')};
-$('rsBack').onclick=()=>{playS('s_ui',.5);openGType('room');$('roomSet').classList.add('show');$('gtype').classList.remove('show');swapOv('roomSet','gtype',1)};
+$('rsBack').onclick=()=>{playS('s_ui',.5);swapOv('roomSet','online',1)};
 $('rsGo').onclick=()=>{pressFX();$('roomSet').classList.remove('show');joinRoom(rcode(),true)};
 $('onJoin').onclick=()=>{const c=$('joinCode').value.trim().toUpperCase();if(c.length<4){toast(tr('اكتب كود الغرفة'));return}pressFX();joinRoom(c)};
 function trackMe(){if(ROOM)ROOM.ch.track(rState={...rState,name:pName()})}
@@ -162,11 +161,11 @@ function backToRoom(){NET=null;run=false;clearInterval(jit);['results','settings
 function riseIn(){RISE.k=0;gsap.to(RISE,{k:1,duration:1.15,ease:'back.out(1.25)'});playS('s_woosh',.5);setTimeout(()=>{ring(0,0,0x9FE6FF,260,.9,6);glowAt(0,0,0x4FD8FF,8,.6)},650)}
 function begin(){if(NET&&ROOM)return backToRoom();NET=null;if(paused)pause(false);ac();preload();['home','start','results','settings'].forEach(i=>$(i).classList.remove('show'));$('endBar').style.display='none';playS('s_ui',.5);newGame();if(!DEMO)riseIn()}
 $('goBtn').onclick=()=>{WINS={};begin()};$('againBtn').onclick=()=>{if(ROOM){backToRoom();return}begin()};
-const showHome=()=>{['start','results','settings','pauseOv','helpOv','online','lobby','builder','roomSet','aboutOv','gtype','winOv'].forEach(i=>$(i).classList.remove('show'));$('endBar').style.display='none';const H=$('home'),was=H.classList.contains('show');H.classList.add('show');if(!was)gsap.fromTo([...H.querySelectorAll('.modes>.mb,.hlinks')],{y:24,opacity:0},{y:0,opacity:1,duration:.4,stagger:.05,ease:'back.out(1.6)'})};
+const showHome=()=>{['start','results','settings','pauseOv','helpOv','online','lobby','builder','roomSet','aboutOv','winOv'].forEach(i=>$(i).classList.remove('show'));$('endBar').style.display='none';const H=$('home'),was=H.classList.contains('show');H.classList.add('show');if(!was)gsap.fromTo([...H.querySelectorAll('.modes>.mb,.hlinks')],{y:24,opacity:0},{y:0,opacity:1,duration:.4,stagger:.05,ease:'back.out(1.6)'})};
 $('mLocal').onclick=()=>{playS('s_ui',.5);openGType('local')};
 $('aboutBtn').onclick=()=>{playS('s_ui',.5);$('aboutVer').textContent='v1.0 · '+location.host;$('aboutOv').classList.add('show')};$('aboutClose').onclick=()=>{playS('s_ui',.5);$('aboutOv').classList.remove('show')};
 $('mCpu').onclick=()=>{playS('s_ui',.5);openGType('cpu')};
-$('setupBack').onclick=()=>{playS('s_ui',.5);openGType(cfg.mode)};
+$('setupBack').onclick=()=>{playS('s_ui',.5);swapOv('start','home',1)};
 $('helpBtn').onclick=()=>{playS('s_ui',.5);$('helpOv').classList.add('show')};$('helpClose').onclick=()=>{$('helpOv').classList.remove('show');if(run&&(paused||NET))openPause()};
 $('homeSet').onclick=()=>{menus();$('quitBtn').style.display='none';$('settings').classList.add('show')};
 function backToRoom(){if(!ROOM){showHome();return}run=false;ended=true;clearInterval(jit);NET=null;QUEUE=[];$('winOv').classList.remove('show');$('endBar').style.display='none';showWin.sung=0;

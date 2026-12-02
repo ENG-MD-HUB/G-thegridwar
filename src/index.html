@@ -65,14 +65,19 @@
 </div></div>
 <div class="ov menuFx" id="start"><div class="box">
   <div class="row"><h2>إعداد المباراة</h2><button class="ib back" id="setupBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="note" id="gtName" style="margin-top:-8px;color:#9FE6FF;font-weight:800"></div>
-  <div><div class="lbl">فرق ٢ ضد ٢</div><div class="seg" id="teamOn"></div></div>
-  <div id="teamRow"><div class="lbl">تشكيلة الفريقين</div><div class="seg" id="teamSeg"></div></div>
-  <div id="humRow"><div class="lbl">عدد اللاعبين</div><div class="seg" id="humSeg"></div></div>
-  <div id="botRow"><div class="lbl">عدد الخصوم (حاسوب)</div><div class="seg" id="botSeg"></div></div>
-  <div id="lvRow"><div class="lbl">ذكاء الحاسوب <span id="lvName" style="color:#E8F1FF;font-weight:700"></span></div><div class="seg" id="lvSeg"></div></div>
-  <div><div class="lbl">وقت الدور</div><div class="seg" id="tsSeg"></div></div>
-  <div><div class="lbl">عناصر الدعم</div><div class="seg" id="wpSeg"></div></div>
+  <div class="note" id="gtName" style="margin-top:-8px"></div>
+  <div class="lbl" style="margin-bottom:-6px">الساحة</div>
+  <div class="car" id="stCar"></div>
+  <div class="note rules" id="stRules"></div>
+  <div class="kvs">
+  <div class="kv"><div class="lbl">اللعب</div><div class="seg" id="teamOn"></div></div>
+  <div class="kv col" id="teamRow"><div class="lbl">التشكيلة</div><div class="seg" id="teamSeg"></div></div>
+  <div class="kv" id="humRow"><div class="lbl">اللاعبين</div><div class="seg" id="humSeg"></div></div>
+  <div class="kv" id="botRow"><div class="lbl">الخصوم</div><div class="seg" id="botSeg"></div></div>
+  <div class="kv" id="lvRow"><div class="lbl">الذكاء <span id="lvName"></span></div><div class="seg" id="lvSeg"></div></div>
+  <div class="kv"><div class="lbl">وقت الدور</div><div class="seg" id="tsSeg"></div></div>
+  <div class="kv"><div class="lbl">عناصر الدعم</div><div class="seg" id="wpSeg"></div></div>
+  </div>
   <div id="colRow"><div class="lbl" id="colLbl">لونك</div><div class="seg" id="whoSeg" style="margin-bottom:8px"></div><div class="honey" id="colSeg"></div><div class="note" id="colNote" style="margin-top:6px"></div></div>
   <button class="btn" id="goBtn">ابدأ</button>
   <div class="note">بالجوال: ضع إصبعك واسحبه حتى تختار الحافة، ثم ارفعه ليُرسم الخط. وبإصبعين تكبّر وتحرّك. بالحاسوب: انقر الحافة، واسحب بالفأرة للتحريك، والعجلة للتكبير.</div>
@@ -158,18 +163,17 @@
   <div class="plist" id="frList"></div>
   <div class="note" id="onNote"></div>
 </div></div>
-<div class="ov menuFx" id="gtype"><div class="box">
-  <div class="row"><h2>اختر اللعبة</h2><button class="ib back" id="gtBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="note" id="gtSub" style="margin-top:-6px"></div>
-  <div class="gtl" id="gtList"></div>
-</div></div>
 <div class="ov menuFx" id="roomSet"><div class="box">
-  <div class="row"><h2>إعداد الغرفة</h2><button class="ib back" id="rsBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="note" id="rsName" style="margin-top:-8px;color:#9FE6FF;font-weight:800"></div>
-  <div><div class="lbl">عدد اللاعبين</div><div class="seg" id="rsN"></div></div>
-  <div id="rsTeamRow"><div class="lbl">فرق ٢ ضد ٢</div><div class="seg" id="rsTeam"></div></div>
-  <div><div class="lbl">وقت الدور</div><div class="seg" id="rsT"></div></div>
-  <div><div class="lbl">عناصر الدعم</div><div class="seg" id="rsW"></div></div>
+  <div class="row"><h2>غرفة جديدة</h2><button class="ib back" id="rsBack" aria-label="رجوع"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="note" id="rsName" style="margin-top:-8px"></div>
+  <div class="lbl" style="margin-bottom:-6px">الساحة</div>
+  <div class="car" id="rsCar"></div>
+  <div class="note rules" id="rsRules"></div>
+  <div class="kvs">
+  <div class="kv"><div class="lbl">اللاعبين</div><div class="seg" id="rsN"></div></div>
+  <div class="kv"><div class="lbl">وقت الدور</div><div class="seg" id="rsT"></div></div>
+  <div class="kv"><div class="lbl">عناصر الدعم</div><div class="seg" id="rsW"></div></div>
+  </div>
   <button class="btn" id="rsGo">أنشئ الغرفة</button>
 </div></div>
 <div class="ov menuFx" id="lobby"><div class="box">
